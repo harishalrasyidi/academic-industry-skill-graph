@@ -1,0 +1,33 @@
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    container_name: virgo-neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: ${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:-changeme123}
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_dbms_security_procedures_unrestricted: "apoc.*,n10s.*"
+      NEO4J_server_memory_heap_max__size: "1G"
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+      - ./plugins:/plugins # taruh neosemantics-5.26.0.jar di sini
+      - ./ontology/ttl:/var/lib/neo4j/import/ontology # sesuaikan dengan lokasi .ttl Anda
+    healthcheck:
+      test: ["CMD", "neo4j", "status"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+    networks:
+      - virgo-net
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
+
+networks:
+  virgo-net:
