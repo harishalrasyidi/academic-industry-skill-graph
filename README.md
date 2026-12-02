@@ -273,6 +273,40 @@ SPARQL 15 CQ disimpan verbatim dan dilindungi SHA-256 (byte-identical); Cypher
 direproduksi dari data Neo4j (n10s SHORTEN + ARRAY, prefix `OBC__`). CQ_04 memakai
 varian kedua (aktif); CQ_15 nonaktif (class/property belum ada di ontology).
 
+---
+
+### Menjalankan Neo4j (opsional untuk eksekusi query penuh)
+
+Jika ingin menjalankan query Cypher (bukan hanya menampilkan query string), Neo4j harus
+diisi data terlebih dahulu. Lakukan langkah berikut di **PowerShell pertama** (atau sesi terpisah):
+
+1. **Pastikan Neo4j terinstall dan plugin sudah ada** (`plugins/neosemantics-*.jar`, `plugins/apoc.jar`).
+2. **Mulai Neo4j**: `.\neo4j.bat` (atau jalankan melalui docker).
+3. **Masuk ke Neo4j Browser**: `http://localhost:7474/`.
+4. **Jalankan perintah berikut urutan** (di Neo4j Browser):
+
+   ```cypher
+   // 1. Aktifkan konfigurasi n10s (SHORTEN = prefix OBC__, ARRAY = property jadi list)
+   CALL n10s.graphconfig.init({
+     handleVocabUris: "SHORTEN",
+     handleMultival: "ARRAY"
+   });
+
+   // 2. Buat constraint unik (wajib, agar URI tidak duplikat)
+   CREATE CONSTRAINT n10s_unique_uri FOR (r:Resource) REQUIRE r.uri IS UNIQUE;
+
+   // 3. Import data OBC-ONTO (sesuai path file-mu)
+   CALL n10s.rdf.import.fetch(
+     "file:////C:/jena-fuseki/lod-data/ontology/OBC-ONTO/OBC-ONTO-Instance.ttl",
+     "Turtle"
+   );
+   ```
+
+5. **Verifikasi data**: `MATCH (n) RETURN labels(n), count(*)` → seharusnya muncul banyak node `OBC__*`.
+   ```
+
+Catatan: Langkah di atas hanya diperlukan jika ingin **menjalankan query Cypher** dan melihat hasil baris. Fitur **NL → query** (mengetik kalimat → mendapatkan query SPARQL/Cypher) tetap berjalan tanpa Neo4j sama sekali, bahkan tanpa password. Eksekusi database bersifat best-effort.
+
 Jalankan test (dari folder `backend`):
 
 ```powershell
