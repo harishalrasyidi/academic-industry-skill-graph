@@ -1,0 +1,376 @@
+# Bilingual vocabulary for rule-based intent classifier
+# Keywords mapped to CQ facets. Longer phrases matched first.
+# Used by RuleBasedClassifier in entity_extractor.py / intent_classifier.py
+
+# CQ facet keywords (Indonesian -> Canonical facet)
+facet_keywords_id:
+  # CQ1: Study Program info
+  - phrase: "nama prodi"
+    facet: "study_program_name"
+    cq_ids: ["CQ_01"]
+  - phrase: "nama program studi"
+    facet: "study_program_name"
+    cq_ids: ["CQ_01"]
+  - phrase: "visi misi"
+    facet: "vision_mission"
+    cq_ids: ["CQ_01"]
+  - phrase: "visi dan misi"
+    facet: "vision_mission"
+    cq_ids: ["CQ_01"]
+
+  # CQ2: Curriculum
+  - phrase: "kurikulum"
+    facet: "curriculum"
+    cq_ids: ["CQ_02", "CQ_05", "CQ_06", "CQ_09", "CQ_10"]
+  - phrase: "kurikulum prodi"
+    facet: "curriculum"
+    cq_ids: ["CQ_02"]
+  - phrase: "kurikulum milik"
+    facet: "curriculum"
+    cq_ids: ["CQ_02"]
+
+  # CQ3: PEO
+  - phrase: "peo"
+    facet: "peo"
+    cq_ids: ["CQ_03", "CQ_06", "CQ_08"]
+  - phrase: "program educational objective"
+    facet: "peo"
+    cq_ids: ["CQ_03", "CQ_06", "CQ_08"]
+  - phrase: "tujuan pendidikan"
+    facet: "peo"
+    cq_ids: ["CQ_03"]
+
+  # CQ4: PLO
+  - phrase: "plo"
+    facet: "plo"
+    cq_ids: ["CQ_04", "CQ_06", "CQ_07", "CQ_08", "CQ_09", "CQ_14"]
+  - phrase: "program learning outcome"
+    facet: "plo"
+    cq_ids: ["CQ_04", "CQ_06", "CQ_07", "CQ_08", "CQ_09", "CQ_14"]
+  - phrase: "capaian pembelajaran lulusan"
+    facet: "plo"
+    cq_ids: ["CQ_04", "CQ_07", "CQ_14"]
+  - phrase: "cpl"
+    facet: "plo"
+    cq_ids: ["CQ_04", "CQ_07", "CQ_14"]
+
+  # CQ5: References
+  - phrase: "referensi kurikulum"
+    facet: "curriculum_reference"
+    cq_ids: ["CQ_05"]
+  - phrase: "badan akreditasi"
+    facet: "accreditation_body"
+    cq_ids: ["CQ_05"]
+  - phrase: "dokumen referensi"
+    facet: "reference_document"
+    cq_ids: ["CQ_05"]
+  - phrase: "akreditasi"
+    facet: "accreditation"
+    cq_ids: ["CQ_05"]
+
+  # CQ6: NQF/KKNI Mapping
+  - phrase: "mapping kkni"
+    facet: "nqf_mapping"
+    cq_ids: ["CQ_06"]
+  - phrase: "mapping nqf"
+    facet: "nqf_mapping"
+    cq_ids: ["CQ_06"]
+  - phrase: "kerangka kualifikasi nasional"
+    facet: "nqf_mapping"
+    cq_ids: ["CQ_06"]
+  - phrase: "national qualification framework"
+    facet: "nqf_mapping"
+    cq_ids: ["CQ_06"]
+  - phrase: "level kkni"
+    facet: "nqf_level"
+    cq_ids: ["CQ_06"]
+  - phrase: "knowledge element"
+    facet: "nqf_knowledge"
+    cq_ids: ["CQ_06"]
+  - phrase: "working skill"
+    facet: "nqf_working_skill"
+    cq_ids: ["CQ_06"]
+  - phrase: "authority responsibility"
+    facet: "nqf_authority"
+    cq_ids: ["CQ_06"]
+
+  # CQ7: PLO Domain
+  - phrase: "domain plo"
+    facet: "plo_domain"
+    cq_ids: ["CQ_07"]
+  - phrase: "domain kognitif"
+    facet: "cognitive_domain"
+    cq_ids: ["CQ_07", "CQ_12"]
+  - phrase: "domain afektif"
+    facet: "affective_domain"
+    cq_ids: ["CQ_07", "CQ_12"]
+  - phrase: "domain psikomotor"
+    facet: "psychomotor_domain"
+    cq_ids: ["CQ_07", "CQ_12"]
+  - phrase: "bloom"
+    facet: "bloom_domain"
+    cq_ids: ["CQ_07", "CQ_12"]
+
+  # CQ8: PEO-PLO Mapping
+  - phrase: "mapping peo plo"
+    facet: "peo_plo_mapping"
+    cq_ids: ["CQ_08"]
+  - phrase: "peo ke plo"
+    facet: "peo_plo_mapping"
+    cq_ids: ["CQ_08"]
+  - phrase: "hubungan peo plo"
+    facet: "peo_plo_mapping"
+    cq_ids: ["CQ_08"]
+
+  # CQ9: PLO-Course Mapping
+  - phrase: "mapping plo matkul"
+    facet: "plo_course_mapping"
+    cq_ids: ["CQ_09"]
+  - phrase: "plo ke matkul"
+    facet: "plo_course_mapping"
+    cq_ids: ["CQ_09"]
+  - phrase: "matkul support plo"
+    facet: "plo_course_mapping"
+    cq_ids: ["CQ_09"]
+  - phrase: "course plo"
+    facet: "plo_course_mapping"
+    cq_ids: ["CQ_09"]
+  - phrase: "mata kuliah plo"
+    facet: "plo_course_mapping"
+    cq_ids: ["CQ_09"]
+  - phrase: "courses related"
+    facet: "plo_course_mapping"
+    cq_ids: ["CQ_09"]
+  - phrase: "course related"
+    facet: "plo_course_mapping"
+    cq_ids: ["CQ_09"]
+  - phrase: "mata kuliah terkait"
+    facet: "plo_course_mapping"
+    cq_ids: ["CQ_09"]
+  - phrase: "matkul terkait"
+    facet: "plo_course_mapping"
+    cq_ids: ["CQ_09"]
+
+  # CQ10: CLO
+  - phrase: "clo"
+    facet: "clo"
+    cq_ids: ["CQ_10", "CQ_11", "CQ_12", "CQ_13", "CQ_14"]
+  - phrase: "course learning outcome"
+    facet: "clo"
+    cq_ids: ["CQ_10", "CQ_11", "CQ_12", "CQ_13", "CQ_14"]
+  - phrase: "cpmk"
+    facet: "clo"
+    cq_ids: ["CQ_10", "CQ_11", "CQ_12", "CQ_13", "CQ_14"]
+  - phrase: "capaian pembelajaran mata kuliah"
+    facet: "clo"
+    cq_ids: ["CQ_10", "CQ_11", "CQ_12", "CQ_13", "CQ_14"]
+
+  # CQ11: CLO Components
+  - phrase: "komponen clo"
+    facet: "clo_components"
+    cq_ids: ["CQ_11"]
+  - phrase: "condition action content criteria"
+    facet: "clo_components"
+    cq_ids: ["CQ_11"]
+  - phrase: "kondisi aksi konten kriteria"
+    facet: "clo_components"
+    cq_ids: ["CQ_11"]
+  - phrase: "komponen cpmk"
+    facet: "clo_components"
+    cq_ids: ["CQ_11"]
+
+  # CQ12: CLO Domain
+  - phrase: "domain clo"
+    facet: "clo_domain"
+    cq_ids: ["CQ_12"]
+  - phrase: "domain cpmk"
+    facet: "clo_domain"
+    cq_ids: ["CQ_12"]
+
+  # CQ13: Knowledge Category
+  - phrase: "kategori pengetahuan"
+    facet: "knowledge_category"
+    cq_ids: ["CQ_13"]
+  - phrase: "knowledge category"
+    facet: "knowledge_category"
+    cq_ids: ["CQ_13"]
+  - phrase: "factual conceptual procedural metacognitive"
+    facet: "knowledge_category"
+    cq_ids: ["CQ_13"]
+
+  # CQ14: PLO-CLO Alignment
+  - phrase: "alignment plo clo"
+    facet: "plo_clo_alignment"
+    cq_ids: ["CQ_14"]
+  - phrase: "keselarasan plo clo"
+    facet: "plo_clo_alignment"
+    cq_ids: ["CQ_14"]
+  - phrase: "mapping plo clo"
+    facet: "plo_clo_alignment"
+    cq_ids: ["CQ_14"]
+
+  # CQ15: PLO Activity Media Assessment (inactive)
+  - phrase: "aktivitas pembelajaran"
+    facet: "learning_activity"
+    cq_ids: ["CQ_15"]
+  - phrase: "media teknologi"
+    facet: "media_technology"
+    cq_ids: ["CQ_15"]
+  - phrase: "indikator kinerja"
+    facet: "performance_indicator"
+    cq_ids: ["CQ_15"]
+  - phrase: "assessment"
+    facet: "assessment"
+    cq_ids: ["CQ_15"]
+
+# English keywords
+facet_keywords_en:
+  - phrase: "study program name"
+    facet: "study_program_name"
+    cq_ids: ["CQ_01"]
+  - phrase: "vision mission"
+    facet: "vision_mission"
+    cq_ids: ["CQ_01"]
+  - phrase: "curriculum"
+    facet: "curriculum"
+    cq_ids: ["CQ_02", "CQ_05", "CQ_06", "CQ_09", "CQ_10"]
+  - phrase: "peo"
+    facet: "peo"
+    cq_ids: ["CQ_03", "CQ_06", "CQ_08"]
+  - phrase: "program educational objective"
+    facet: "peo"
+    cq_ids: ["CQ_03", "CQ_06", "CQ_08"]
+  - phrase: "plo"
+    facet: "plo"
+    cq_ids: ["CQ_04", "CQ_06", "CQ_07", "CQ_08", "CQ_09", "CQ_14"]
+  - phrase: "program learning outcome"
+    facet: "plo"
+    cq_ids: ["CQ_04", "CQ_06", "CQ_07", "CQ_08", "CQ_09", "CQ_14"]
+  - phrase: "accreditation"
+    facet: "accreditation"
+    cq_ids: ["CQ_05"]
+  - phrase: "reference document"
+    facet: "reference_document"
+    cq_ids: ["CQ_05"]
+  - phrase: "nqf mapping"
+    facet: "nqf_mapping"
+    cq_ids: ["CQ_06"]
+  - phrase: "national qualification framework"
+    facet: "nqf_mapping"
+    cq_ids: ["CQ_06"]
+  - phrase: "plo domain"
+    facet: "plo_domain"
+    cq_ids: ["CQ_07"]
+  - phrase: "cognitive domain"
+    facet: "cognitive_domain"
+    cq_ids: ["CQ_07", "CQ_12"]
+  - phrase: "affective domain"
+    facet: "affective_domain"
+    cq_ids: ["CQ_07", "CQ_12"]
+  - phrase: "psychomotor domain"
+    facet: "psychomotor_domain"
+    cq_ids: ["CQ_07", "CQ_12"]
+  - phrase: "bloom"
+    facet: "bloom_domain"
+    cq_ids: ["CQ_07", "CQ_12"]
+  - phrase: "peo plo mapping"
+    facet: "peo_plo_mapping"
+    cq_ids: ["CQ_08"]
+  - phrase: "plo course mapping"
+    facet: "plo_course_mapping"
+    cq_ids: ["CQ_09"]
+  - phrase: "clo"
+    facet: "clo"
+    cq_ids: ["CQ_10", "CQ_11", "CQ_12", "CQ_13", "CQ_14"]
+  - phrase: "course learning outcome"
+    facet: "clo"
+    cq_ids: ["CQ_10", "CQ_11", "CQ_12", "CQ_13", "CQ_14"]
+  - phrase: "clo components"
+    facet: "clo_components"
+    cq_ids: ["CQ_11"]
+  - phrase: "condition action content criteria"
+    facet: "clo_components"
+    cq_ids: ["CQ_11"]
+  - phrase: "clo domain"
+    facet: "clo_domain"
+    cq_ids: ["CQ_12"]
+  - phrase: "knowledge category"
+    facet: "knowledge_category"
+    cq_ids: ["CQ_13"]
+  - phrase: "factual conceptual procedural metacognitive"
+    facet: "knowledge_category"
+    cq_ids: ["CQ_13"]
+  - phrase: "plo clo alignment"
+    facet: "plo_clo_alignment"
+    cq_ids: ["CQ_14"]
+
+# Entity type patterns (regex for label extraction)
+entity_patterns:
+  plo_label:
+    pattern: "(?i)\\b(plo[_-]?\\d+[_-]?\\d*|plo[_-]?[a-z]\\d*)\\b"
+    canonical: "PLO"
+    examples: ["PLO_1_1", "PLO_2_1", "PLO_B1", "plo-1-1"]
+  peo_label:
+    pattern: "(?i)\\b(peo[_-]?\\d+|peo[_-]?[a-z])\\b"
+    canonical: "PEO"
+    examples: ["PEO_1", "PEO_B", "peo-1"]
+  clo_label:
+    pattern: "(?i)\\b(clo[_-]?\\d+)\\b"
+    canonical: "CLO"
+    examples: ["CLO_1", "CLO_10", "clo-1"]
+  subplo_label:
+    pattern: "(?i)\\b(subplo[_-]?\\d+[_-]?\\d*|sub_plo[_-]?\\d+)\\b"
+    canonical: "SubPLO"
+    examples: ["SubPLO_1_1_1"]
+
+# Gazetteer: entity names fetched from Fuseki and cached
+# These will be populated at runtime from SPARQL queries:
+# - StudyProgram names (programName)
+# - Curriculum names (curriculumName)
+# - Course names (courseName)
+# - SubjectMatter labels
+# - KnowledgeCategory labels
+# - LearningDomain labels
+gazetteer_sparql_queries:
+  study_program_names: "SELECT DISTINCT ?name WHERE { ?sp a obc:StudyProgram ; obc:programName ?name }"
+  curriculum_names: "SELECT DISTINCT ?name WHERE { ?c a obc:Curriculum ; obc:curriculumName ?name }"
+  course_names: "SELECT DISTINCT ?name WHERE { ?c a obc:Course ; obc:courseName ?name }"
+  subject_matter_labels: "SELECT DISTINCT ?label WHERE { ?sm a obc:SubjectMatter ; obc:label ?label }"
+  knowledge_category_labels: "SELECT DISTINCT ?label WHERE { ?kc a obc:KnowledgeCategory ; obc:label ?label }"
+  learning_domain_labels: "SELECT DISTINCT ?label WHERE { ?ld a obc:LearningDomain ; obc:label ?label }"
+
+# Intents that exist in the research CQs but cannot be answered yet because the
+# required classes/properties are absent from the current ontology. Queries that
+# hit these tokens are rejected (no CQ) instead of being forced into a neighbour.
+inactive_intents:
+  CQ_15:
+    reason: "PLOMapping, LearningActivity, Assessment, PerformanceIndicator, MediaOrTechnology not in ontology"
+    tokens:
+      - aktivitas pembelajaran
+      - learning activity
+      - teaching learning
+      - media pembelajaran
+      - media or technology
+      - performance indicator
+      - assessment type
+      - jenis asesmen
+      - indikator kinerja
+
+# Classifier config
+classifier_config:
+  # Minimum top score to accept a single CQ (paraphrase similarity dominates, 0..1)
+  min_score: 0.55
+  # Margin between top-1 and top-2 raw score to accept (else return suggestions)
+  margin_threshold: 0.06
+  # Max suggestions returned when confidence is low
+  max_suggestions: 3
+  # Paraphrase similarity weight (token_set_ratio, 0..1)
+  paraphrase_weight: 1.0
+  # Score per distinct matched facet
+  facet_unit: 0.15
+  # Score per relevant extracted entity
+  entity_unit: 0.15
+  # Penalty when query has label entities that cannot apply to a CQ
+  unmatched_entity_penalty: 0.1
+  # Penalty when a mapping CQ is missing one of its required concepts
+  concept_gate_penalty: 0.3
