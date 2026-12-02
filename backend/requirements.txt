@@ -12,8 +12,6 @@ idna==3.19
 pydantic==2.13.4
 pydantic-core==2.46.4
 PyYAML==6.0.3
-rapidfuzz==3.14.5
-neo4j==5.28.8
 starlette==1.6.0
 typing-extensions==4.16.0
 typing-inspection==0.4.4

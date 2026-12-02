@@ -236,9 +236,6 @@ Jumlah triple harus lebih dari `0` setelah dataset di-upload.
 |---|---|---|
 | `GET` | `/api/health` | Memeriksa backend |
 | `POST` | `/api/query` | Menjalankan query SPARQL |
-| `POST` | `/api/ask` | NL → CQ: klasifikasi intent lalu jalankan SPARQL/Cypher |
-| `GET` | `/api/cq` | Daftar 15 Competency Question |
-| `GET` | `/api/cq/{id}` | Detail CQ (SPARQL verbatim, Cypher, kolom) |
 | `GET` | `/api/resources?uri=...` | Detail entity/resource RDF |
 | `GET` | `/api/properties?uri=...` | Detail property RDF |
 | `GET` | `/api/term-info?uri=...` | Mengklasifikasikan URI RDF |
@@ -247,9 +244,7 @@ Route frontend:
 
 ```text
 /                    Halaman awal
-/ask                 Natural Language: tanya → dapat query SPARQL/Cypher
 /query               SPARQL Query Service
-/cq                  CQ Catalog: 15 CQ + query SPARQL/Cypher (read-only)
 /entity/:id          Detail entity/resource
 /property/:id        Detail property
 ```
@@ -265,51 +260,6 @@ deactivate
 ```
 
 Folder `.venv` dan `node_modules` tidak perlu di-commit ke Git.
-
-## CQ Catalog & Test (SPARQL/Cypher)
-
-Fitur NL → SPARQL/Cypher memakai catalog statis `backend/app/catalog/cq_catalog.yaml`.
-SPARQL 15 CQ disimpan verbatim dan dilindungi SHA-256 (byte-identical); Cypher
-direproduksi dari data Neo4j (n10s SHORTEN + ARRAY, prefix `OBC__`). CQ_04 memakai
-varian kedua (aktif); CQ_15 nonaktif (class/property belum ada di ontology).
-
-Jalankan test (dari folder `backend`):
-
-```powershell
-# Test catalog + SHA-256 (tidak butuh Fuseki/Neo4j)
-python -m pytest tests/test_catalog_sha256.py -v
-
-# Test ekivalensi SPARQL vs Cypher (butuh Fuseki + Neo4j hidup)
-$env:FUSEKI_QUERY_URL = "http://localhost:3030/myDataset/query"
-$env:NEO4J_PASSWORD = "password_neo4j"
-python -m pytest tests/test_equivalence.py -v
-```
-
-Test ekivalensi otomatis di-skip jika Fuseki/Neo4j tidak dikonfigurasi. Inspeksi
-schema Neo4j: `python scripts/neo4j_inspect.py` (set `NEO4J_PASSWORD` dulu).
-
-Alur NL → query (endpoint `POST /api/ask`, tab "Natural language" di `/query`,
-default): `EntityExtractor` (regex label + gazetteer) → `RuleBasedClassifier`
-(paraphrase similarity + facet + concept gate) → kembalikan query SPARQL **dan**
-Cypher beserta deskripsi CQ.
-
-Fitur ini untuk pengguna umum: orang tidak perlu membuka dokumen CQ atau paham
-Cypher/SPARQL — cukup tanya bahasa alami, lalu salin query yang siap pakai.
-Eksekusi database bersifat **best-effort** dan tidak wajib: bila Fuseki/Neo4j
-tidak dikonfigurasi atau tidak jalan, endpoint tetap `200` dan mengembalikan
-query (`executed: false`); hasil baris hanya muncul bila DB tersedia. Parameter
-pengguna **tidak pernah** disisipkan ke teks query; hanya kolom yang ditandai
-`filterable` yang boleh difilter di level hasil. Bila keyakinan rendah atau
-intent menargetkan CQ_15 (nonaktif), endpoint mengembalikan `top3` saran
-alih-alih menebak.
-
-Evaluasi intent (held-out, di luar paraphrase catalog):
-
-```powershell
-python scripts/intent_eval_report.py   # laporan top-1/top-3 + confusion matrix
-```
-
-Gate CI ada di `tests/test_intent_eval.py`.
 
 ## Deployment ke Server
 
