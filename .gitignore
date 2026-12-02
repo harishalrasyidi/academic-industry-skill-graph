@@ -4,6 +4,8 @@ ontology/esco-v1.2.1.ttl
 ontology/*.zip
 script ambil part/esco-v1.2.1-english.ttl
 script ambil part/2_esco_filtering/esco-v1.2.1-english.ttl
+# Exact copy of ontology/OBC-ONTO/OBC-ONTO-Instance.ttl; only a docker bind-mount source
+ontology/ttl/
 
 # Python virtual environment
 venv/
@@ -14,15 +16,36 @@ backend/.venv/
 frontend/node_modules/
 frontend/dist/
 
-# Python cache
+# Python cache / test cache
 __pycache__/
 *.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Environment
+# Environment / secrets
 .env
 .env.*
 !.env.example
 !.env.production.example
+deploy/neo4j.env
+!deploy/neo4j.env.example
+
+# Neo4j runtime data (databases, transactions, auth.ini) — rebuild, never commit
+neo4j/data/
+neo4j/logs/
+neo4j/import/
+neo4j/run/
+
+# Neo4j plugin binaries (downloaded, ~15 MB)
+plugins/*.jar
+neo4j/plugins/*.jar
+
+# Logs
+*.log
 
 # Local application requirement files
 requirement aplikasi/
+
+# Local scratch output from scripts/
+nl_equivalence_report.json
