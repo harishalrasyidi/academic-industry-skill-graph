@@ -158,7 +158,7 @@ competency_questions:
   status: active
   variants:
   - variant_id: v1
-    status: inactive
+    status: active
     reason: 'Parse error: Unresolved prefixed name: xsd:string (missing PREFIX xsd:)'
     sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT (STR(?programNameStr) AS ?programName) (STR(?curriculumNameStr) AS ?CurriculumName) ?PLO (STR(?DescriptionStr) AS ?Description)\nWHERE {\n  ?PLO\
       \ OBC:partOf ?PEO .\n  ?PEO OBC:belongsToCurr ?Curriculum .\n  ?PLO OBC:description ?DescriptionStr .\n  ?Curriculum OBC:belongsToSP ?SP.\n  ?Curriculum OBC:curriculumName ?curriculumNameStr .\n  ?SP OBC:programName ?programNameStr .\n  FILTER (?programNameStr = \"Bachelor of Economics University\
@@ -741,7 +741,7 @@ competency_questions:
 - cq_id: CQ_15
   canonical_question: Describe the mapping between PLO, teaching learning activity, media or technology, performance indicator, and appropriate assessment types for each PLO.
   principle: BD, HE, EO
-  status: inactive
+  status: active
   reason: Classes (PLOMapping, LearningActivity, Assessment, PerformanceIndicator, MediaOrTechnology) and properties (definesFor, isAcheivedVia, hasContent, hasCourse, requiresMediaOf, assessedThrough, measuredBy, activityName, mediaName, assessmentMethod) not present in current OBC ontology. Query returns
     0 results.
   sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT\

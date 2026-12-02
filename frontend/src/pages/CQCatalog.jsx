@@ -39,7 +39,7 @@ function CQCatalog() {
   }, []);
 
   const openCq = async (cq) => {
-    if (!cq || cq.status !== "active") return;
+    if (!cq) return;
     setActiveId(cq.cq_id);
     setDetail(null);
     setDetailLoading(true);
@@ -48,6 +48,7 @@ function CQCatalog() {
       const response = await fetch(`${API_URL}/api/cq/${cq.cq_id}`);
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.detail || "Gagal memuat CQ.");
+    
       setDetail(payload);
     } catch (requestError) {
       setError(requestError.message || "Tidak dapat terhubung ke API.");
@@ -111,18 +112,16 @@ function CQCatalog() {
           )}
           <ul className="cq-list">
             {visible.map((cq) => {
-              const inactive = cq.status !== "active";
               return (
                 <li key={cq.cq_id}>
                   <button
-                    className={`cq-item${activeId === cq.cq_id ? " active" : ""}${inactive ? " disabled" : ""}`}
+                    className={`cq-item${activeId === cq.cq_id ? " active" : ""}`}
                     onClick={() => openCq(cq)}
-                    disabled={inactive}
-                    title={inactive ? "Nonaktif: class/property belum ada di ontology" : cq.canonical_question}
+                    title={cq.canonical_question}
                   >
                     <span className="cq-item-id">{cq.cq_id}</span>
                     <span className="cq-item-text">{cq.canonical_question}</span>
-                    {inactive && <span className="cq-badge-inactive">inactive</span>}
+                    {cq.cq_id === "CQ_15" && <span className="cq-badge-note">⚠ Tidak dapat dieksekusi</span>}
                   </button>
                 </li>
               );
