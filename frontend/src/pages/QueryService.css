@@ -33,3 +33,33 @@ td a:hover { color: #ffffff; }
 tr:last-child td { border-bottom: 0; }
 .copy-button { padding: .3rem; border: 0; }
 @media (max-width: 650px) { .query-header { align-items: flex-start; flex-direction: column; } .query-header h1 { font-size: 2rem; } .secondary-button { align-self: stretch; justify-content: center; } .results-heading { align-items: flex-start; flex-direction: column; } .results-controls { width: 100%; justify-content: space-between; } }
+
+/* Natural-language mode */
+.mode-switch { display: flex; gap: .35rem; padding: .25rem; background: #111a29; border: 1px solid var(--border-color); border-radius: 6px; }
+.mode-btn { padding: .4rem .85rem; background: transparent; border: 0; border-radius: 4px; color: var(--text-secondary); font-size: .82rem; cursor: pointer; }
+.mode-btn.active { background: #58d6bd; color: #06121b; font-weight: 600; }
+.nl-input { width: 100%; padding: .85rem 1rem; background: #0d1626; color: #d5dfeb; border: 1px solid var(--border-color); border-radius: 6px; font-size: .95rem; font-family: inherit; resize: vertical; }
+.nl-input:focus { outline: none; border-color: #58d6bd; }
+.nl-output { display: flex; align-items: center; gap: .4rem; color: var(--text-secondary); font-size: .82rem; }
+.nl-output select { padding: .35rem .5rem; background: #0d1626; color: #d5dfeb; border: 1px solid var(--border-color); border-radius: 4px; }
+.nl-info { display: flex; flex-direction: column; gap: .75rem; margin-top: 1rem; font-size: .85rem; }
+.nl-cq-title { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.nl-cq-badge { padding: .2rem .55rem; background: rgba(88, 214, 189, .14); color: #58d6bd; border: 1px solid rgba(88, 214, 189, .4); border-radius: 4px; font-size: .75rem; font-weight: 700; letter-spacing: .05em; white-space: nowrap; }
+.nl-cq-question { color: var(--text-primary); font-size: .92rem; }
+.nl-suggest { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; color: #ffcf9a; }
+.nl-chips { display: inline-flex; gap: .35rem; }
+.nl-chip { padding: .2rem .55rem; background: transparent; color: #58d6bd; border: 1px solid #58d6bd; border-radius: 999px; font-size: .78rem; cursor: pointer; }
+.nl-chip:hover { background: #58d6bd; color: #06121b; }
+.nl-query-block { border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; background: #0d1626; }
+
+/* SPARQL / Cypher tabs sit on top of the code block as equal peers */
+.nl-query-tabs { display: flex; align-items: center; gap: .25rem; padding: .45rem .55rem; background: #111a29; border-bottom: 1px solid var(--border-color); flex-wrap: wrap; }
+.nl-tab { display: inline-flex; align-items: baseline; gap: .4rem; padding: .5rem .9rem; background: transparent; border: 1px solid transparent; border-radius: 6px; color: var(--text-secondary); font-size: .85rem; font-weight: 600; cursor: pointer; transition: background .12s, color .12s; }
+.nl-tab:hover { color: var(--text-primary); background: rgba(255, 255, 255, .04); }
+.nl-tab.active { color: #06121b; background: #58d6bd; border-color: #58d6bd; }
+.nl-tab-source { font-size: .68rem; font-weight: 500; letter-spacing: .04em; opacity: .7; text-transform: uppercase; }
+.nl-copy { display: inline-flex; align-items: center; gap: .4rem; margin-left: auto; padding: .5rem .9rem; color: var(--text-secondary); background: transparent; border: 1px solid var(--border-color); border-radius: 6px; font-size: .82rem; font-weight: 600; cursor: pointer; transition: background .12s, color .12s, border-color .12s; }
+.nl-copy:hover { color: #06121b; background: #58d6bd; border-color: #58d6bd; }
+.nl-query-code { margin: 0; padding: 1rem 1.1rem; background: #0d1626; color: #d5dfeb; overflow-x: auto; font-size: .82rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; max-height: 360px; overflow-y: auto; }
+.nl-note { display: flex; align-items: center; gap: .35rem; color: var(--text-secondary); font-size: .82rem; }
+@media (max-width: 650px) { .nl-copy { margin-left: 0; width: 100%; justify-content: center; } .nl-tab { flex: 1; justify-content: center; } }
