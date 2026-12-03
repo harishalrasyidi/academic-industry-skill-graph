@@ -25,6 +25,7 @@ function QueryService({ defaultMode = "nl" }) {
   const [nlQuery, setNlQuery] = useState("");
   const [nlOutput, setNlOutput] = useState("sparql");
   const [nlInfo, setNlInfo] = useState(null);
+  const [cqQuestions, setCqQuestions] = useState({});
   const [copied, setCopied] = useState("");
   const [executedLang, setExecutedLang] = useState("");
   const [showFullUris, setShowFullUris] = useState(false);
@@ -197,6 +198,17 @@ function QueryService({ defaultMode = "nl" }) {
   });
 
   useEffect(() => {
+    fetch(`${API_URL}/api/cq`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((list) => {
+        const map = {};
+        list.forEach((item) => { map[item.cq_id] = item.canonical_question; });
+        setCqQuestions(map);
+      })
+      .catch(() => setCqQuestions({}));
+  }, []);
+
+  useEffect(() => {
     const handleShortcut = (event) => {
       if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
         event.preventDefault();
@@ -359,21 +371,21 @@ function QueryService({ defaultMode = "nl" }) {
                 </>
               ) : (
                 <span className="nl-suggest">
-                  <AlertCircle size={15} /> {nlInfo.message}
+                  <AlertCircle size={15} /> Pilih CQ yang paling sesuai:
                   {nlInfo.top3?.length > 0 && (
-                    <span className="nl-chips">
+                    <div className="nl-chip-list">
                       {nlInfo.top3.map((id) => (
                         <button
                           key={id}
-                          className="nl-chip"
+                          className="nl-chip-card"
                           onClick={() => handlePickCq(id)}
-                          title={`Tampilkan query untuk ${id}`}
                           disabled={isLoading}
                         >
-                          {id}
+                          <span className="nl-chip-id">{id}</span>
+                          <span className="nl-chip-desc">{cqQuestions[id] || "Lihat query CQ ini"}</span>
                         </button>
                       ))}
-                    </span>
+                    </div>
                   )}
                 </span>
               )}

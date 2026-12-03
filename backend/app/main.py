@@ -205,10 +205,11 @@ async def ask(request: AskRequest):
         result = _classifier.classify(request.query, entities)
 
         if not result.cq_id:
+            top3_ids = [cid for cid, _ in result.suggestions][:3]
             return AskResponse(
                 cq_id=None,
-                top3=[cid for cid, _ in result.suggestions],
-                message="Pertanyaan belum yakin. Pilih salah satu saran.",
+                top3=top3_ids,
+                message="",
             )
         result_cq_id = result.cq_id
 

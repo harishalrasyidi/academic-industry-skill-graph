@@ -46,8 +46,13 @@ tr:last-child td { border-bottom: 0; }
 .nl-cq-title { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 .nl-cq-badge { padding: .2rem .55rem; background: rgba(88, 214, 189, .14); color: #58d6bd; border: 1px solid rgba(88, 214, 189, .4); border-radius: 4px; font-size: .75rem; font-weight: 700; letter-spacing: .05em; white-space: nowrap; }
 .nl-cq-question { color: var(--text-primary); font-size: .92rem; }
-.nl-suggest { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; color: #ffcf9a; }
-.nl-chips { display: inline-flex; gap: .35rem; }
+.nl-suggest { display: flex; align-items: flex-start; flex-wrap: wrap; gap: .5rem; color: #ffcf9a; }
+.nl-chip-list { display: flex; flex-direction: column; gap: .4rem; width: 100%; margin-top: .35rem; }
+.nl-chip-card { display: flex; flex-direction: column; gap: .15rem; width: 100%; padding: .5rem .7rem; background: transparent; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 8px; text-align: left; cursor: pointer; }
+.nl-chip-card:hover { border-color: #58d6bd; background: rgba(88, 214, 189, .08); }
+.nl-chip-card:disabled { opacity: .6; cursor: default; }
+.nl-chip-id { color: #58d6bd; font-weight: 600; font-size: .82rem; }
+.nl-chip-desc { font-size: .8rem; color: var(--text-secondary); }
 .nl-chip { padding: .2rem .55rem; background: transparent; color: #58d6bd; border: 1px solid #58d6bd; border-radius: 999px; font-size: .78rem; cursor: pointer; }
 .nl-chip:hover { background: #58d6bd; color: #06121b; }
 .nl-query-block { border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; background: #0d1626; }
