@@ -158,7 +158,7 @@ competency_questions:
   status: active
   variants:
   - variant_id: v1
-    status: active
+    status: inactive
     reason: 'Parse error: Unresolved prefixed name: xsd:string (missing PREFIX xsd:)'
     sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT (STR(?programNameStr) AS ?programName) (STR(?curriculumNameStr) AS ?CurriculumName) ?PLO (STR(?DescriptionStr) AS ?Description)\nWHERE {\n  ?PLO\
       \ OBC:partOf ?PEO .\n  ?PEO OBC:belongsToCurr ?Curriculum .\n  ?PLO OBC:description ?DescriptionStr .\n  ?Curriculum OBC:belongsToSP ?SP.\n  ?Curriculum OBC:curriculumName ?curriculumNameStr .\n  ?SP OBC:programName ?programNameStr .\n  FILTER (?programNameStr = \"Bachelor of Economics University\
@@ -750,8 +750,64 @@ competency_questions:
     \ .\n  ?sub_plo OBC:partOf ?plo .\n  ?plo OBC:label ?plo_label .\n\n  ?plom OBC:isAcheivedVia ?la .\n  ?la OBC:activityName ?la_label .\n\n  ?plom OBC:hasContent ?sm .\n  ?sm OBC:description ?sm_desc .\n\n  ?plom OBC:hasCourse ?course .\n  ?course OBC:courseName ?course_name .\n\n  ?plom OBC:requiresMediaOf\
     \ ?mt .\n  ?mt OBC:mediaName ?media_name.\n\n  ?plom OBC:assessedThrough ?asm .\n  ?asm OBC:assessmentMethod ?asm_method.\n\n  ?plom OBC:measuredBy ?pi .\n  ?pi OBC:description ?pi_desc.\n\n}\n"
   sparql_sha256: ec59844d9b87135af9a62eb9b78b366133d842f297bfd7c7a04522034a181a0c
-  cypher: ''
-  result_columns: []
+  cypher: |
+    MATCH (plom:OBC__PLOMapping)-[:OBC__definesFor]->(sub_plo)-[:OBC__partOf]->(plo)
+    MATCH (plom)-[:OBC__isAcheivedVia]->(la:OBC__LearningActivity)
+    MATCH (plom)-[:OBC__hasContent]->(sm:OBC__SubjectMatter)
+    MATCH (plom)-[:OBC__hasCourse]->(course:OBC__Course)
+    MATCH (plom)-[:OBC__requiresMediaOf]->(mt:OBC__MediaOrTechnology)
+    MATCH (plom)-[:OBC__assessedThrough]->(asm:OBC__Assessment)
+    MATCH (plom)-[:OBC__measuredBy]->(pi:OBC__PerformanceIndicator)
+    UNWIND sub_plo.OBC__label AS sub_plo_label
+    UNWIND plo.OBC__label AS plo_label
+    UNWIND la.OBC__activityName AS la_label
+    UNWIND sm.OBC__description AS sm_desc
+    UNWIND course.OBC__courseName AS course_name
+    UNWIND mt.OBC__mediaName AS media_name
+    UNWIND asm.OBC__assessmentMethod AS asm_method
+    UNWIND pi.OBC__description AS pi_desc
+    RETURN
+      plo_label AS PLO,
+      sub_plo_label AS Sub_PLO,
+      la_label AS Learning_Activity,
+      sm_desc AS Subject_Matter,
+      course_name AS Course,
+      media_name AS Media_Or_Technology,
+      asm_method AS Assessment_Method,
+      pi_desc AS Performance_Indicator
+  result_columns:
+  - name: PLO
+    type: string
+    filterable: true
+    filter_entity_type: PLO
+  - name: Sub_PLO
+    type: string
+    filterable: true
+    filter_entity_type: SubPLO
+  - name: Learning_Activity
+    type: string
+    filterable: true
+    filter_entity_type: LearningActivity
+  - name: Subject_Matter
+    type: string
+    filterable: true
+    filter_entity_type: SubjectMatter
+  - name: Course
+    type: string
+    filterable: true
+    filter_entity_type: Course
+  - name: Media_Or_Technology
+    type: string
+    filterable: true
+    filter_entity_type: MediaOrTechnology
+  - name: Assessment_Method
+    type: string
+    filterable: true
+    filter_entity_type: Assessment
+  - name: Performance_Indicator
+    type: string
+    filterable: true
+    filter_entity_type: PerformanceIndicator
   paraphrases_id:
   - Mapping PLO ke aktivitas belajar media assessment gimana?
   - Tampilkan PLO, aktivitas pembelajaran, media, indikator kinerja, assessment

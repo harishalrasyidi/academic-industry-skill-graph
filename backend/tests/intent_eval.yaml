@@ -172,11 +172,15 @@ cases:
   - { text: "keselarasan PLO dan CLO", expected: CQ_14, lang: id }
   - { text: "mapping PLO ke CLO alignment", expected: CQ_14, lang: mixed }
 
-# Queries that must NOT be forced into an active CQ. CQ_15 is inactive
-# (classes/properties absent from the ontology), so these return no match.
+  
+  - { text: "aktivitas pembelajaran dan media apa untuk tiap PLO", expected: CQ_15, lang: id }
+  - { text: "assessment type dan performance indicator per PLO", expected: CQ_15, lang: mixed }
+  - { text: "media or technology used in teaching learning activity", expected: CQ_15, lang: en }
+
+# Queries that must NOT be forced into an active CQ.
 out_of_scope:
-  - { text: "aktivitas pembelajaran dan media apa untuk tiap PLO", note: "CQ_15 inactive" }
-  - { text: "assessment type dan performance indicator per PLO", note: "CQ_15 inactive" }
-  - { text: "media or technology used in teaching learning activity", note: "CQ_15 inactive" }
   - { text: "berapa jumlah mahasiswa yang lulus tahun ini", note: "not in catalog" }
   - { text: "siapa dosen pengampu mata kuliah ini", note: "not in catalog" }
+  - { text: "biaya kuliah per semester", note: "not in catalog" }
+  - { text: "berapa jumlah dosen tetap di prodi ini", note: "not in catalog" }
+  - { text: "kapan wisuda tahun ini", note: "not in catalog" }

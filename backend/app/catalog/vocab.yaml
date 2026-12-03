@@ -339,22 +339,8 @@ gazetteer_sparql_queries:
   knowledge_category_labels: "SELECT DISTINCT ?label WHERE { ?kc a obc:KnowledgeCategory ; obc:label ?label }"
   learning_domain_labels: "SELECT DISTINCT ?label WHERE { ?ld a obc:LearningDomain ; obc:label ?label }"
 
-# Intents that exist in the research CQs but cannot be answered yet because the
-# required classes/properties are absent from the current ontology. Queries that
-# hit these tokens are rejected (no CQ) instead of being forced into a neighbour.
-inactive_intents:
-  CQ_15:
-    reason: "PLOMapping, LearningActivity, Assessment, PerformanceIndicator, MediaOrTechnology not in ontology"
-    tokens:
-      - aktivitas pembelajaran
-      - learning activity
-      - teaching learning
-      - media pembelajaran
-      - media or technology
-      - performance indicator
-      - assessment type
-      - jenis asesmen
-      - indikator kinerja
+# No intents are currently blocked: CQ_15 is active with an ontology fixture.
+inactive_intents: {}
 
 # Classifier config
 classifier_config:

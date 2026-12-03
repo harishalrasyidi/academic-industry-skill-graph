@@ -78,18 +78,19 @@ def test_cq4_variant2_active(catalog: CQCatalog):
     assert "xsd:string" not in v2.sparql_verbatim  # no xsd prefix issue
 
 
-def test_cq15_inactive_with_reason(catalog: CQCatalog):
+def test_cq15_active_with_query(catalog: CQCatalog):
     cq15 = catalog.get_cq("CQ_15")
     assert cq15 is not None
-    assert cq15.status == "inactive"
-    assert cq15.reason is not None
-    assert "not present" in cq15.reason.lower() or "missing" in cq15.reason.lower()
+    assert cq15.status == "active"
+    assert cq15.sparql_verbatim
+    assert cq15.get_active_cypher(), "CQ_15: cypher must be defined"
+    assert cq15.get_active_result_columns(), "CQ_15: result columns must be defined"
 
 
 def test_active_cq_count(catalog: CQCatalog):
     active = catalog.get_active_cqs()
-    # CQ_01 through CQ_14 active = 14, CQ_15 inactive
-    assert len(active) == 14
+    # CQ_01 through CQ_15 active = 15
+    assert len(active) == 15
 
 
 def test_paraphrases_exist(catalog: CQCatalog):

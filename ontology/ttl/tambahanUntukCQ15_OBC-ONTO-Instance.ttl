@@ -1,0 +1,50 @@
+# CQ15 reconstruction from CQ with the Answers, pp. 14-15.
+# Existing PLO and SubPLO IRIs reused from OBC-ONTO-Instance.
+# CQ15_* IRIs are newly assigned; original IRIs are unknown.
+# Minimal test fixture, not a recovery of the original ontology axioms.
+@prefix OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+OBC:PLOMapping a owl:Class .
+OBC:LearningActivity a owl:Class .
+OBC:Assessment a owl:Class .
+OBC:PerformanceIndicator a owl:Class .
+OBC:MediaOrTechnology a owl:Class .
+
+OBC:definesFor a owl:ObjectProperty .
+OBC:isAcheivedVia a owl:ObjectProperty .
+OBC:requiresMediaOf a owl:ObjectProperty .
+OBC:assessedThrough a owl:ObjectProperty .
+OBC:measuredBy a owl:ObjectProperty .
+
+OBC:activityName a owl:DatatypeProperty .
+OBC:mediaName a owl:DatatypeProperty .
+OBC:assessmentMethod a owl:DatatypeProperty .
+
+OBC:PLO_1_1 a OBC:ProgramLearningOutcome ;
+    OBC:label "PLO_1_1" .
+OBC:SubPLO_1_1_1 a OBC:SubProgramLearningOutcome ;
+    OBC:label "SubPLO_1_1_1" ;
+    OBC:partOf OBC:PLO_1_1 .
+
+OBC:CQ15_Mapping a OBC:PLOMapping, owl:NamedIndividual ;
+    OBC:definesFor OBC:SubPLO_1_1_1 ;
+    OBC:isAcheivedVia OBC:CQ15_Activity ;
+    OBC:hasContent OBC:CQ15_SubjectMatter ;
+    OBC:hasCourse OBC:CQ15_Course ;
+    OBC:requiresMediaOf OBC:CQ15_Media ;
+    OBC:assessedThrough OBC:CQ15_Assessment ;
+    OBC:measuredBy OBC:CQ15_Indicator .
+
+OBC:CQ15_Activity a OBC:LearningActivity, owl:NamedIndividual ;
+    OBC:activityName "Discussing articles or news about ethics" .
+OBC:CQ15_SubjectMatter a OBC:SubjectMatter, owl:NamedIndividual ;
+    OBC:description "The nature of ethics" .
+OBC:CQ15_Course a OBC:Course, owl:NamedIndividual ;
+    OBC:courseName "Ethics and Sustainability" .
+OBC:CQ15_Media a OBC:MediaOrTechnology, owl:NamedIndividual ;
+    OBC:mediaName "Modern classroom" .
+OBC:CQ15_Assessment a OBC:Assessment, owl:NamedIndividual ;
+    OBC:assessmentMethod "Reflective essay" .
+OBC:CQ15_Indicator a OBC:PerformanceIndicator, owl:NamedIndividual ;
+    OBC:description "Students are able to explain the nature of ethics" .

@@ -109,12 +109,13 @@ def test_ask_explicit_cq_id_case_insensitive(client, monkeypatch):
     assert resp.json()["cq_id"] == "CQ_13"
 
 
-def test_ask_explicit_inactive_cq_rejected(client):
-    resp = client.post("/api/ask", json={"query": "", "cq_id": "CQ_15"})
+def test_ask_explicit_cq15_returns_query(client, monkeypatch):
+    monkeypatch.setattr(main, "execute_cypher", lambda q, params=None: [])
+    resp = client.post("/api/ask", json={"query": "", "cq_id": "CQ_15", "output": "cypher"})
     assert resp.status_code == 200
     body = resp.json()
-    assert body["cq_id"] is None
-    assert "tidak tersedia" in body["message"]
+    assert body["cq_id"] == "CQ_15"
+    assert body["query"] == main._catalog.get_cq("CQ_15").get_active_cypher()
 
 
 def test_ask_empty_query_without_cq_id(client):
@@ -131,10 +132,11 @@ def test_ask_low_confidence_returns_suggestions(client):
     assert body["top3"]
 
 
-def test_ask_inactive_intent_rejected(client):
-    resp = client.post("/api/ask", json={"query": "performance indicator dan assessment per PLO"})
+def test_ask_cq15_now_active(client, monkeypatch):
+    monkeypatch.setattr(main, "execute_cypher", lambda q, params=None: [])
+    resp = client.post("/api/ask", json={"query": "performance indicator dan assessment per PLO", "output": "cypher"})
     assert resp.status_code == 200
-    assert resp.json()["cq_id"] is None
+    assert resp.json()["cq_id"] == "CQ_15"
 
 
 def test_ask_returns_query_when_db_unconfigured(client, monkeypatch):
