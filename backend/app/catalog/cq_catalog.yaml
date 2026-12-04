@@ -14,7 +14,17 @@ competency_questions:
   sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT (STR(?programNameStr) AS ?programName) (STR(?programVisionStr) AS ?programVision) (STR (?programMissionStr) AS ?programMission)\nWHERE {\n ?StudyProgram\
     \ OBC:hasCurriculum ?curriculum .\n ?StudyProgram OBC:programName ?programNameStr .\n ?StudyProgram OBC:programVision ?programVisionStr .\n ?StudyProgram OBC:programMission ?programMissionStr .\n}\n"
   sparql_sha256: e3ec9dbfd1c4bf26e82b8dcdaec4ff80838013878f1833b0b966c5efb1f772e5
-  cypher: MATCH (sp:OBC__StudyProgram)-[:OBC__hasCurriculum]->(:OBC__Curriculum) UNWIND sp.OBC__programName AS programName UNWIND sp.OBC__programVision AS programVision UNWIND sp.OBC__programMission AS programMission RETURN programName, programVision, programMission
+  cypher: |
+    MATCH (sp:OBC__StudyProgram)-[:OBC__hasCurriculum]->(:OBC__Curriculum)
+
+    UNWIND sp.OBC__programName AS programName
+    UNWIND sp.OBC__programVision AS programVision
+    UNWIND sp.OBC__programMission AS programMission
+
+    RETURN
+      programName,
+      programVision,
+      programMission
   result_columns:
   - name: programName
     type: string
@@ -60,7 +70,17 @@ competency_questions:
   sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT (STR(?curriculumNameStr) AS ?curriculumName) (STR(?curriculumStartDateStr )AS ?curriculumStartDate) (STR(?programNameStr) AS ?programName)\nWHERE\
     \ {\n  ?curriculum OBC:curriculumName ?curriculumNameStr .\n  ?curriculum OBC:curriculumStartDate ?curriculumStartDateStr .\n  ?curriculum OBC:belongsToSP ?studyProgram .\n  ?studyProgram OBC:programName ?programNameStr .\n}\n"
   sparql_sha256: 948d2db2eedd3357f02497b64722de0f6c3b927c81e7a76d2e780cb5b2289ae6
-  cypher: MATCH (c:OBC__Curriculum)-[:OBC__belongsToSP]->(sp:OBC__StudyProgram) UNWIND c.OBC__curriculumName AS curriculumName UNWIND c.OBC__curriculumStartDate AS curriculumStartDate UNWIND sp.OBC__programName AS programName RETURN curriculumName, curriculumStartDate, programName
+  cypher: |
+    MATCH (c:OBC__Curriculum)-[:OBC__belongsToSP]->(sp:OBC__StudyProgram)
+
+    UNWIND c.OBC__curriculumName AS curriculumName
+    UNWIND c.OBC__curriculumStartDate AS curriculumStartDate
+    UNWIND sp.OBC__programName AS programName
+
+    RETURN
+      curriculumName,
+      curriculumStartDate,
+      programName
   result_columns:
   - name: curriculumName
     type: string
@@ -108,7 +128,18 @@ competency_questions:
   sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT (STR(?programNameStr) AS ?programName) (STR(?curriculumNameStr) AS ?CurriculumName) ?PEO (STR(?DescriptionStr) AS ?Description)\nWHERE {\n  ?PEO\
     \ OBC:belongsToCurr ?Curriculum .\n  ?PEO OBC:description ?DescriptionStr .\n  ?Curriculum OBC:belongsToSP ?SP.\n  ?Curriculum OBC:curriculumName ?curriculumNameStr .\n  ?SP OBC:programName ?programNameStr .\n}\n"
   sparql_sha256: 29673aaee749fdb63cb8728bbaee5608a4bcddee173acb032224f2f58b3248a1
-  cypher: MATCH (peo)-[:OBC__belongsToCurr]->(c:OBC__Curriculum)-[:OBC__belongsToSP]->(sp:OBC__StudyProgram) UNWIND sp.OBC__programName AS programName UNWIND c.OBC__curriculumName AS CurriculumName UNWIND peo.OBC__description AS Description RETURN programName, CurriculumName, peo.uri AS PEO, Description
+  cypher: |
+    MATCH (peo)-[:OBC__belongsToCurr]->(c:OBC__Curriculum)-[:OBC__belongsToSP]->(sp:OBC__StudyProgram)
+
+    UNWIND sp.OBC__programName AS programName
+    UNWIND c.OBC__curriculumName AS CurriculumName
+    UNWIND peo.OBC__description AS Description
+
+    RETURN
+      programName,
+      CurriculumName,
+      peo.uri AS PEO,
+      Description
   result_columns:
   - name: programName
     type: string
@@ -170,8 +201,19 @@ competency_questions:
       WHERE {\n  ?PRG rdf:type OBC:ProgramLearningOutcome .\n  ?PRG OBC:belongsToCurr ?Curriculum .\n  ?PRG OBC:label ?PLOStr .\n  ?PRG OBC:description ?DescriptionStr .\n  ?Curriculum OBC:belongsToSP ?SP.\n  ?Curriculum OBC:curriculumName ?curriculumNameStr .\n  ?SP OBC:programName ?programNameStr .\n\
       }\n"
     sparql_sha256: 6adbee646e277657f23a06a98e2588ecac797ade7d2565d5b4af17e6d940e1b2
-    cypher: MATCH (plo:OBC__ProgramLearningOutcome)-[:OBC__belongsToCurr]->(c:OBC__Curriculum)-[:OBC__belongsToSP]->(sp:OBC__StudyProgram) UNWIND sp.OBC__programName AS programName UNWIND c.OBC__curriculumName AS CurriculumName UNWIND plo.OBC__label AS PLO UNWIND plo.OBC__description AS Description RETURN
-      programName, CurriculumName, PLO, Description
+    cypher: |
+      MATCH (plo:OBC__ProgramLearningOutcome)-[:OBC__belongsToCurr]->(c:OBC__Curriculum)-[:OBC__belongsToSP]->(sp:OBC__StudyProgram)
+
+      UNWIND sp.OBC__programName AS programName
+      UNWIND c.OBC__curriculumName AS CurriculumName
+      UNWIND plo.OBC__label AS PLO
+      UNWIND plo.OBC__description AS Description
+
+      RETURN
+        programName,
+        CurriculumName,
+        PLO,
+        Description
     result_columns:
     - name: programName
       type: string
@@ -225,9 +267,25 @@ competency_questions:
     \ .\n    ?accreditationOrg obc:accreditationName ?accreditationName .\n    ?accreditationOrg obc:fieldOfApplication ?fieldOfApplication .\n  }\n\n  # Link to reference documents used in curriculum development\n  OPTIONAL {\n    ?curriculum obc:referTo ?referenceDoc .\n    ?referenceDoc rdf:type obc:ReferenceDocument\
     \ .\n    ?referenceDoc obc:documentTitle ?referenceTitleStr .\n    ?referenceDoc obc:documentType ?referenceType .\n    ?referenceDoc obc:issuedBy ?issuedByStr .\n    ?referenceDoc obc:url ?url .\n  }\n}\nORDER BY ?curriculumName ?accreditationName ?referenceTitle\n"
   sparql_sha256: 82f0b1a22cd9a2ddbdbbdead8180926617f24892495a25d4b549055a6e15c713
-  cypher: MATCH (c:OBC__Curriculum) UNWIND c.OBC__curriculumName AS curriculumName OPTIONAL MATCH (c)-[:OBC__referTo]->(acc:OBC__AccreditationOrganization) WHERE acc.OBC__accreditationName IS NOT NULL AND acc.OBC__fieldOfApplication IS NOT NULL OPTIONAL MATCH (c)-[:OBC__referTo]->(ref:OBC__ReferenceDocument)
-    WHERE ref.OBC__documentTitle IS NOT NULL AND ref.OBC__documentType IS NOT NULL AND ref.OBC__issuedBy IS NOT NULL AND ref.OBC__url IS NOT NULL UNWIND coalesce(acc.OBC__accreditationName, [null]) AS accreditationName UNWIND coalesce(ref.OBC__documentTitle, [null]) AS referenceTitle UNWIND coalesce(ref.OBC__issuedBy,
-    [null]) AS issuedBy RETURN curriculumName, accreditationName, referenceTitle, issuedBy ORDER BY curriculumName, accreditationName, referenceTitle
+  cypher: |
+    MATCH (c:OBC__Curriculum)
+
+    UNWIND c.OBC__curriculumName AS curriculumName
+    OPTIONAL MATCH (c)-[:OBC__referTo]->(acc:OBC__AccreditationOrganization)
+    WHERE acc.OBC__accreditationName IS NOT NULL AND acc.OBC__fieldOfApplication IS NOT NULL
+    OPTIONAL MATCH (c)-[:OBC__referTo]->(ref:OBC__ReferenceDocument)
+    WHERE ref.OBC__documentTitle IS NOT NULL AND ref.OBC__documentType IS NOT NULL AND ref.OBC__issuedBy IS NOT NULL AND ref.OBC__url IS NOT NULL
+
+    UNWIND coalesce(acc.OBC__accreditationName, [null]) AS accreditationName
+    UNWIND coalesce(ref.OBC__documentTitle, [null]) AS referenceTitle
+    UNWIND coalesce(ref.OBC__issuedBy, [null]) AS issuedBy
+
+    RETURN
+      curriculumName,
+      accreditationName,
+      referenceTitle,
+      issuedBy
+    ORDER BY curriculumName, accreditationName, referenceTitle
   result_columns:
   - name: curriculumName
     type: string
@@ -280,7 +338,20 @@ competency_questions:
     \ AS ?NQFElement) (STR(?NQFLevelStr) AS ?NQFLevel ) (STR(?DescriptionStr) AS ?Description)\nWHERE {\n  ?PE rdf:type OBC:ProgramEducationalObjective .\n  ?PE OBC:label ?labelStr .\n  ?PE OBC:mappedTo ?nqf .\n  ?nqf OBC:label ?LabelStr .\n  ?nqf OBC:nqfElement ?NQFElementStr .\n  ?nqf OBC:nqfLevel ?NQFLevelStr.\n\
     \  ?nqf OBC:description ?DescriptionStr .\n}\n"
   sparql_sha256: e2c0c25fd268af6a519c165f3c50bd0c87fd0d299de145bd5acbb6ef81e76d62
-  cypher: MATCH (peo:OBC__ProgramEducationalObjective)-[:OBC__mappedTo]->(nqf) WHERE nqf.OBC__label IS NOT NULL UNWIND peo.OBC__label AS PEO UNWIND nqf.OBC__nqfElement AS NQFElement UNWIND nqf.OBC__nqfLevel AS NQFLevel UNWIND nqf.OBC__description AS Description RETURN PEO, NQFElement, NQFLevel, Description
+  cypher: |
+    MATCH (peo:OBC__ProgramEducationalObjective)-[:OBC__mappedTo]->(nqf)
+    WHERE nqf.OBC__label IS NOT NULL
+
+    UNWIND peo.OBC__label AS PEO
+    UNWIND nqf.OBC__nqfElement AS NQFElement
+    UNWIND nqf.OBC__nqfLevel AS NQFLevel
+    UNWIND nqf.OBC__description AS Description
+
+    RETURN
+      PEO,
+      NQFElement,
+      NQFLevel,
+      Description
   result_columns:
   - name: PEO
     type: string
@@ -332,7 +403,17 @@ competency_questions:
     \ (STR(?label_PLO) AS ?PLO) (STR(?desc) AS ?Description) (STR(?label_Domain) AS ?Domain)\nWHERE {\n  ?plo rdf:type OBC:ProgramLearningOutcome . # Mengubah menjadi OBC:ProgramLearningOutcome\n\n  ?plo OBC:label ?label_PLO .\n  ?plo OBC:description ?desc .\n\n  ?plo OBC:hasDomain ?Domain_PLO .\n  ?Domain_PLO\
     \ OBC:label ?label_Domain .\n}\nORDER BY ?plo\n"
   sparql_sha256: 1522dc4c5b953ab9b121c56d71275da00012f524709db33181fe9a986b93faf8
-  cypher: MATCH (plo:OBC__ProgramLearningOutcome)-[:OBC__hasDomain]->(dom) UNWIND plo.OBC__label AS PLO UNWIND plo.OBC__description AS Description UNWIND dom.OBC__label AS Domain RETURN PLO, Description, Domain
+  cypher: |
+    MATCH (plo:OBC__ProgramLearningOutcome)-[:OBC__hasDomain]->(dom)
+
+    UNWIND plo.OBC__label AS PLO
+    UNWIND plo.OBC__description AS Description
+    UNWIND dom.OBC__label AS Domain
+
+    RETURN
+      PLO,
+      Description,
+      Domain
   result_columns:
   - name: PLO
     type: string
@@ -380,7 +461,19 @@ competency_questions:
     \ (STR(?label_peo) AS ?PEO) (STR(?desc_peo) AS ?PEO_Description) (STR(?label_PLO) AS ?PLO) (STR(?desc_plo) AS ?PLO_Description)\n\nWHERE {\n\n  ?plo rdf:type OBC:ProgramLearningOutcome .\n  ?peo rdf:type OBC:ProgramEducationalObjective .\n\n  ?plo OBC:partOf ?peo .\n\n  ?plo OBC:label ?label_PLO .\n\
     \  ?plo OBC:description ?desc_plo .\n\n  ?peo OBC:label ?label_peo .\n  ?peo OBC:description ?desc_peo .\n\n#  FILTER(?label_peo = \"PEO_B\" xsd:string)\n\n}\nORDER BY ?label_peo\n"
   sparql_sha256: fba97cd34f3a985f810e26eb6479d72cd1079ce735ab1c699e9525be38da92d0
-  cypher: MATCH (plo:OBC__ProgramLearningOutcome)-[:OBC__partOf]->(peo:OBC__ProgramEducationalObjective) UNWIND peo.OBC__label AS PEO UNWIND peo.OBC__description AS PEO_Description UNWIND plo.OBC__label AS PLO UNWIND plo.OBC__description AS PLO_Description RETURN PEO, PEO_Description, PLO, PLO_Description
+  cypher: |
+    MATCH (plo:OBC__ProgramLearningOutcome)-[:OBC__partOf]->(peo:OBC__ProgramEducationalObjective)
+
+    UNWIND peo.OBC__label AS PEO
+    UNWIND peo.OBC__description AS PEO_Description
+    UNWIND plo.OBC__label AS PLO
+    UNWIND plo.OBC__description AS PLO_Description
+
+    RETURN
+      PEO,
+      PEO_Description,
+      PLO,
+      PLO_Description
   result_columns:
   - name: PEO
     type: string
@@ -431,7 +524,17 @@ competency_questions:
     \ (STR(?label_PLO) AS ?PLO) (STR(?desc_plo) AS ?PLO_Description) (STR(?c_name) AS ?Course_Name)\nWHERE {\n  ?plo rdf:type OBC:ProgramLearningOutcome . # Mengubah menjadi OBC:ProgramLearningOutcome\n  ?c rdf:type OBC:Course .\n\n  ?c OBC:hasPLO ?plo .\n  ?plo OBC:label ?label_PLO .\n  ?plo OBC:description\
     \ ?desc_plo .\n  ?c OBC:courseName ?c_name .\n\n}\nORDER BY ?label_PLO\n"
   sparql_sha256: fdbc72ef8d4eaf77dbf8ddf3ad86c204df303b4e63b995c5e7f34ef9817fd584
-  cypher: MATCH (c:OBC__Course)-[:OBC__hasPLO]->(plo:OBC__ProgramLearningOutcome) UNWIND plo.OBC__label AS PLO UNWIND plo.OBC__description AS PLO_Description UNWIND c.OBC__courseName AS Course_Name RETURN PLO, PLO_Description, Course_Name
+  cypher: |
+    MATCH (c:OBC__Course)-[:OBC__hasPLO]->(plo:OBC__ProgramLearningOutcome)
+
+    UNWIND plo.OBC__label AS PLO
+    UNWIND plo.OBC__description AS PLO_Description
+    UNWIND c.OBC__courseName AS Course_Name
+
+    RETURN
+      PLO,
+      PLO_Description,
+      Course_Name
   result_columns:
   - name: PLO
     type: string
@@ -480,8 +583,17 @@ competency_questions:
     \ DISTINCT (STR(?curriculumNameStr) AS ?curriculumName) (STR(?label_clo) AS ?CLO) (STR(?desc_clo) AS ?CLO_Description)\nWHERE {\n  ?clo rdf:type OBC:CourseLearningOutcome .\n  ?plo rdf:type OBC:ProgramLearningOutcome .\n  ?clo OBC:partOf ?plo .\n  ?plo OBC:belongsToCurr ?Curriculum .\n  ?Curriculum\
     \ OBC:curriculumName ?curriculumNameStr .\n  ?clo OBC:label ?label_clo .\n  ?clo OBC:description_eng ?desc_clo .\n  ?domain_clo OBC:label ?domain_clo_label .\n# FILTER(?label_peo = \"PEO_B\"^^xsd:string)\n}\nORDER BY ?label_clo\n"
   sparql_sha256: 0891bd7fadccbf8e29d2508e1aaf191905acefeb366b79229676db3307400df9
-  cypher: MATCH (clo:OBC__CourseLearningOutcome)-[:OBC__partOf]->(:OBC__ProgramLearningOutcome)-[:OBC__belongsToCurr]->(c:OBC__Curriculum) UNWIND c.OBC__curriculumName AS curriculumName UNWIND clo.OBC__label AS CLO UNWIND clo.OBC__description_eng AS CLO_Description RETURN DISTINCT curriculumName, CLO,
-    CLO_Description
+  cypher: |
+    MATCH (clo:OBC__CourseLearningOutcome)-[:OBC__partOf]->(:OBC__ProgramLearningOutcome)-[:OBC__belongsToCurr]->(c:OBC__Curriculum)
+
+    UNWIND c.OBC__curriculumName AS curriculumName
+    UNWIND clo.OBC__label AS CLO
+    UNWIND clo.OBC__description_eng AS CLO_Description
+
+    RETURN DISTINCT
+      curriculumName,
+      CLO,
+      CLO_Description
   result_columns:
   - name: curriculumName
     type: string
@@ -531,8 +643,22 @@ competency_questions:
     \ ?Curriculum .\n  ?Curriculum OBC:curriculumName ?curriculumNameStr .\n  ?clo OBC:label ?label_clo .\n  OPTIONAL { ?clo OBC:hasContent ?Content .}\n  ?Content rdf:type OBC:SubjectMatter .\n\n  OPTIONAL { ?clo OBC:condition ?conditionStr . }\n  OPTIONAL { ?clo OBC:action ?actionStr . }\n# OPTIONAL\
     \ { ?clo OBC:content ?contentStr . }\n  OPTIONAL { ?clo OBC:criteria ?criteriaStr . }\n  # Exclude results where 'action' is missing or empty\n  FILTER(BOUND(?actionStr))\n}\nORDER BY ?label_clo\n"
   sparql_sha256: 85d1264e1affa53f29255b859d381313984b53779b2bd45c4c8767c9dd905079
-  cypher: MATCH (clo:OBC__CourseLearningOutcome)-[:OBC__partOf]->(:OBC__ProgramLearningOutcome)-[:OBC__belongsToCurr]->(c:OBC__Curriculum) WHERE c.OBC__curriculumName IS NOT NULL MATCH (clo)-[:OBC__hasContent]->(content:OBC__SubjectMatter) UNWIND clo.OBC__label AS CLO UNWIND coalesce(clo.OBC__condition,
-    [null]) AS Condition UNWIND clo.OBC__action AS Action UNWIND coalesce(clo.OBC__criteria, [null]) AS Criteria RETURN DISTINCT CLO, Condition, Action, content.uri AS Content, Criteria
+  cypher: |
+    MATCH (clo:OBC__CourseLearningOutcome)-[:OBC__partOf]->(:OBC__ProgramLearningOutcome)-[:OBC__belongsToCurr]->(c:OBC__Curriculum)
+    WHERE c.OBC__curriculumName IS NOT NULL
+    MATCH (clo)-[:OBC__hasContent]->(content:OBC__SubjectMatter)
+
+    UNWIND clo.OBC__label AS CLO
+    UNWIND coalesce(clo.OBC__condition, [null]) AS Condition
+    UNWIND clo.OBC__action AS Action
+    UNWIND coalesce(clo.OBC__criteria, [null]) AS Criteria
+
+    RETURN DISTINCT
+      CLO,
+      Condition,
+      Action,
+      content.uri AS Content,
+      Criteria
   result_columns:
   - name: CLO
     type: string
@@ -586,7 +712,17 @@ competency_questions:
     \ (STR(?label_clo) AS ?CLO) (STR(?desc_clo) AS ?CLO_Description) (STR(?domain_clo_label) AS ?CLO_Domain)\n\nWHERE {\n\n  ?clo rdf:type OBC:CourseLearningOutcome .\n  ?clo OBC:hasDomain ?domain_clo .\n\n  ?clo OBC:label ?label_clo .\n  ?clo OBC:description ?desc_clo .\n\n  ?domain_clo OBC:label ?domain_clo_label\
     \ .\n\n# FILTER(?label_peo = \"PEO_B\"^^xsd:string)\n\n}\n\nORDER BY ?label_clo\n"
   sparql_sha256: 996a40dc041cbf21649f6ad383305f85670334d96652be7064714f330c8723f0
-  cypher: MATCH (clo:OBC__CourseLearningOutcome)-[:OBC__hasDomain]->(dom) UNWIND clo.OBC__label AS CLO UNWIND clo.OBC__description AS CLO_Description UNWIND dom.OBC__label AS CLO_Domain RETURN CLO, CLO_Description, CLO_Domain
+  cypher: |
+    MATCH (clo:OBC__CourseLearningOutcome)-[:OBC__hasDomain]->(dom)
+
+    UNWIND clo.OBC__label AS CLO
+    UNWIND clo.OBC__description AS CLO_Description
+    UNWIND dom.OBC__label AS CLO_Domain
+
+    RETURN
+      CLO,
+      CLO_Description,
+      CLO_Domain
   result_columns:
   - name: CLO
     type: string
@@ -635,7 +771,15 @@ competency_questions:
     \ (STR(?label_clo) AS ?CLO) ?content ?knowledgeCategory\nWHERE {\n  # Mengambil CLO dan labelnya\n  ?clo rdf:type OBC:CourseLearningOutcome .\n\n  ?clo OBC:label ?label_clo .\n  ?clo OBC:hasContent ?content .\n\n  # Mengambil kategori pengetahuan dari CLO\n  ?content OBC:hasKnowledgeCategory ?knowledgeCategory\
     \ .\n#  ?knowledgeCategory rdfs:label ?knowledgeCategoryLabel .\n}\nORDER BY ?label_clo\n"
   sparql_sha256: c9b3436ef98752bd4fc5f1e415e9a04339064f732e36282e4404cdc19c630d66
-  cypher: MATCH (clo:OBC__CourseLearningOutcome)-[:OBC__hasContent]->(content)-[:OBC__hasKnowledgeCategory]->(kc) UNWIND clo.OBC__label AS CLO RETURN CLO, content.uri AS content, kc.uri AS knowledgeCategory
+  cypher: |
+    MATCH (clo:OBC__CourseLearningOutcome)-[:OBC__hasContent]->(content)-[:OBC__hasKnowledgeCategory]->(kc)
+
+    UNWIND clo.OBC__label AS CLO
+
+    RETURN
+      CLO,
+      content.uri AS content,
+      kc.uri AS knowledgeCategory
   result_columns:
   - name: CLO
     type: string
@@ -686,8 +830,25 @@ competency_questions:
     \  ?clo rdf:type OBC:CourseLearningOutcome .\n\n  ?clo OBC:partOf ?plo .\n  ?plo OBC:hasDomain ?domain_plo .\n  ?clo OBC:hasDomain ?domain_clo .\n\n  ?plo OBC:label ?label_plo .\n  ?plo OBC:description ?desc_plo .\n\n  ?domain_plo OBC:label ?domain_plo_label .\n\n  ?clo OBC:label ?label_clo .\n  ?clo\
     \ OBC:description_eng ?desc_clo .\n\n  ?domain_clo OBC:label ?domain_clo_label .\n\n# FILTER(?label_peo = \"PEO_B\"^^xsd:string)\n\n}\n\nORDER BY ?label_plo\n"
   sparql_sha256: 006bf736de625c01aa930d1ad5c0cb1d5f9ee4d89780d5266643960ef9183412
-  cypher: MATCH (plo:OBC__ProgramLearningOutcome)-[:OBC__hasDomain]->(domPlo) MATCH (clo:OBC__CourseLearningOutcome)-[:OBC__partOf]->(plo) MATCH (clo)-[:OBC__hasDomain]->(domClo) UNWIND plo.OBC__label AS PLO UNWIND plo.OBC__description AS PLO_Description UNWIND domPlo.OBC__label AS PLO_Domain UNWIND clo.OBC__label
-    AS CLO UNWIND clo.OBC__description_eng AS CLO_Description UNWIND domClo.OBC__label AS CLO_Domain RETURN PLO, PLO_Description, PLO_Domain, CLO, CLO_Description, CLO_Domain
+  cypher: |
+    MATCH (plo:OBC__ProgramLearningOutcome)-[:OBC__hasDomain]->(domPlo)
+    MATCH (clo:OBC__CourseLearningOutcome)-[:OBC__partOf]->(plo)
+    MATCH (clo)-[:OBC__hasDomain]->(domClo)
+
+    UNWIND plo.OBC__label AS PLO
+    UNWIND plo.OBC__description AS PLO_Description
+    UNWIND domPlo.OBC__label AS PLO_Domain
+    UNWIND clo.OBC__label AS CLO
+    UNWIND clo.OBC__description_eng AS CLO_Description
+    UNWIND domClo.OBC__label AS CLO_Domain
+
+    RETURN
+      PLO,
+      PLO_Description,
+      PLO_Domain,
+      CLO,
+      CLO_Description,
+      CLO_Domain
   result_columns:
   - name: PLO
     type: string
@@ -758,6 +919,7 @@ competency_questions:
     MATCH (plom)-[:OBC__requiresMediaOf]->(mt:OBC__MediaOrTechnology)
     MATCH (plom)-[:OBC__assessedThrough]->(asm:OBC__Assessment)
     MATCH (plom)-[:OBC__measuredBy]->(pi:OBC__PerformanceIndicator)
+
     UNWIND sub_plo.OBC__label AS sub_plo_label
     UNWIND plo.OBC__label AS plo_label
     UNWIND la.OBC__activityName AS la_label
@@ -766,6 +928,7 @@ competency_questions:
     UNWIND mt.OBC__mediaName AS media_name
     UNWIND asm.OBC__assessmentMethod AS asm_method
     UNWIND pi.OBC__description AS pi_desc
+
     RETURN
       plo_label AS PLO,
       sub_plo_label AS Sub_PLO,
