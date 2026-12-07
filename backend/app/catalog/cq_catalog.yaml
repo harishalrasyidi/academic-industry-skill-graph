@@ -11,8 +11,17 @@ competency_questions:
   canonical_question: What is the name of the study program? What is the program's vision and mission?
   principle: ''
   status: active
-  sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT (STR(?programNameStr) AS ?programName) (STR(?programVisionStr) AS ?programVision) (STR (?programMissionStr) AS ?programMission)\nWHERE {\n ?StudyProgram\
-    \ OBC:hasCurriculum ?curriculum .\n ?StudyProgram OBC:programName ?programNameStr .\n ?StudyProgram OBC:programVision ?programVisionStr .\n ?StudyProgram OBC:programMission ?programMissionStr .\n}\n"
+  sparql_verbatim: |
+    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+    SELECT (STR(?programNameStr) AS ?programName) (STR(?programVisionStr) AS ?programVision) (STR (?programMissionStr) AS ?programMission)
+    WHERE {
+     ?StudyProgram OBC:hasCurriculum ?curriculum .
+     ?StudyProgram OBC:programName ?programNameStr .
+     ?StudyProgram OBC:programVision ?programVisionStr .
+     ?StudyProgram OBC:programMission ?programMissionStr .
+    }
   sparql_sha256: e3ec9dbfd1c4bf26e82b8dcdaec4ff80838013878f1833b0b966c5efb1f772e5
   cypher: |
     MATCH (sp:OBC__StudyProgram)-[:OBC__hasCurriculum]->(:OBC__Curriculum)
@@ -67,8 +76,17 @@ competency_questions:
   canonical_question: Describe the curriculum owned by the study program
   principle: ''
   status: active
-  sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT (STR(?curriculumNameStr) AS ?curriculumName) (STR(?curriculumStartDateStr )AS ?curriculumStartDate) (STR(?programNameStr) AS ?programName)\nWHERE\
-    \ {\n  ?curriculum OBC:curriculumName ?curriculumNameStr .\n  ?curriculum OBC:curriculumStartDate ?curriculumStartDateStr .\n  ?curriculum OBC:belongsToSP ?studyProgram .\n  ?studyProgram OBC:programName ?programNameStr .\n}\n"
+  sparql_verbatim: |
+    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+    SELECT (STR(?curriculumNameStr) AS ?curriculumName) (STR(?curriculumStartDateStr )AS ?curriculumStartDate) (STR(?programNameStr) AS ?programName)
+    WHERE {
+      ?curriculum OBC:curriculumName ?curriculumNameStr .
+      ?curriculum OBC:curriculumStartDate ?curriculumStartDateStr .
+      ?curriculum OBC:belongsToSP ?studyProgram .
+      ?studyProgram OBC:programName ?programNameStr .
+    }
   sparql_sha256: 948d2db2eedd3357f02497b64722de0f6c3b927c81e7a76d2e780cb5b2289ae6
   cypher: |
     MATCH (c:OBC__Curriculum)-[:OBC__belongsToSP]->(sp:OBC__StudyProgram)
@@ -125,8 +143,18 @@ competency_questions:
   principle: CoF
   status: active
   notes: 'QUERY QUIRK: Does not filter ?PEO a OBC:ProgramEducationalObjective. Returns all resources with OBC:belongsToCurr (including PLOs).'
-  sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT (STR(?programNameStr) AS ?programName) (STR(?curriculumNameStr) AS ?CurriculumName) ?PEO (STR(?DescriptionStr) AS ?Description)\nWHERE {\n  ?PEO\
-    \ OBC:belongsToCurr ?Curriculum .\n  ?PEO OBC:description ?DescriptionStr .\n  ?Curriculum OBC:belongsToSP ?SP.\n  ?Curriculum OBC:curriculumName ?curriculumNameStr .\n  ?SP OBC:programName ?programNameStr .\n}\n"
+  sparql_verbatim: |
+    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+    SELECT (STR(?programNameStr) AS ?programName) (STR(?curriculumNameStr) AS ?CurriculumName) ?PEO (STR(?DescriptionStr) AS ?Description)
+    WHERE {
+      ?PEO OBC:belongsToCurr ?Curriculum .
+      ?PEO OBC:description ?DescriptionStr .
+      ?Curriculum OBC:belongsToSP ?SP.
+      ?Curriculum OBC:curriculumName ?curriculumNameStr .
+      ?SP OBC:programName ?programNameStr .
+    }
   sparql_sha256: 29673aaee749fdb63cb8728bbaee5608a4bcddee173acb032224f2f58b3248a1
   cypher: |
     MATCH (peo)-[:OBC__belongsToCurr]->(c:OBC__Curriculum)-[:OBC__belongsToSP]->(sp:OBC__StudyProgram)
@@ -191,15 +219,37 @@ competency_questions:
   - variant_id: v1
     status: inactive
     reason: 'Parse error: Unresolved prefixed name: xsd:string (missing PREFIX xsd:)'
-    sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT (STR(?programNameStr) AS ?programName) (STR(?curriculumNameStr) AS ?CurriculumName) ?PLO (STR(?DescriptionStr) AS ?Description)\nWHERE {\n  ?PLO\
-      \ OBC:partOf ?PEO .\n  ?PEO OBC:belongsToCurr ?Curriculum .\n  ?PLO OBC:description ?DescriptionStr .\n  ?Curriculum OBC:belongsToSP ?SP.\n  ?Curriculum OBC:curriculumName ?curriculumNameStr .\n  ?SP OBC:programName ?programNameStr .\n  FILTER (?programNameStr = \"Bachelor of Economics University\
-      \ X\"^^xsd:string)\n}\n"
+    sparql_verbatim: |
+      PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+      PREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+      SELECT (STR(?programNameStr) AS ?programName) (STR(?curriculumNameStr) AS ?CurriculumName) ?PLO (STR(?DescriptionStr) AS ?Description)
+      WHERE {
+        ?PLO OBC:partOf ?PEO .
+        ?PEO OBC:belongsToCurr ?Curriculum .
+        ?PLO OBC:description ?DescriptionStr .
+        ?Curriculum OBC:belongsToSP ?SP.
+        ?Curriculum OBC:curriculumName ?curriculumNameStr .
+        ?SP OBC:programName ?programNameStr .
+        FILTER (?programNameStr = "Bachelor of Economics University X"^^xsd:string)
+      }
     sparql_sha256: bb5bab23befa561ca83d556bed37b65deccab742fa18f15ad6a37b818fad487f
   - variant_id: v2
     status: active
-    sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT (STR(?programNameStr) AS ?programName) (STR(?curriculumNameStr) AS ?CurriculumName) (STR (?PLOStr) AS ?PLO) (STR(?DescriptionStr) AS ?Description)\n\
-      WHERE {\n  ?PRG rdf:type OBC:ProgramLearningOutcome .\n  ?PRG OBC:belongsToCurr ?Curriculum .\n  ?PRG OBC:label ?PLOStr .\n  ?PRG OBC:description ?DescriptionStr .\n  ?Curriculum OBC:belongsToSP ?SP.\n  ?Curriculum OBC:curriculumName ?curriculumNameStr .\n  ?SP OBC:programName ?programNameStr .\n\
-      }\n"
+    sparql_verbatim: |
+      PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+      PREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+      SELECT (STR(?programNameStr) AS ?programName) (STR(?curriculumNameStr) AS ?CurriculumName) (STR (?PLOStr) AS ?PLO) (STR(?DescriptionStr) AS ?Description)
+      WHERE {
+        ?PRG rdf:type OBC:ProgramLearningOutcome .
+        ?PRG OBC:belongsToCurr ?Curriculum .
+        ?PRG OBC:label ?PLOStr .
+        ?PRG OBC:description ?DescriptionStr .
+        ?Curriculum OBC:belongsToSP ?SP.
+        ?Curriculum OBC:curriculumName ?curriculumNameStr .
+        ?SP OBC:programName ?programNameStr .
+      }
     sparql_sha256: 6adbee646e277657f23a06a98e2588ecac797ade7d2565d5b4af17e6d940e1b2
     cypher: |
       MATCH (plo:OBC__ProgramLearningOutcome)-[:OBC__belongsToCurr]->(c:OBC__Curriculum)-[:OBC__belongsToSP]->(sp:OBC__StudyProgram)
@@ -262,10 +312,35 @@ competency_questions:
   canonical_question: Specify references used in curriculum development, including accreditation bodies and reference documents.
   principle: CoF
   status: active
-  sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX obc: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT (STR(?curriculumNameStr) AS ?curriculumName) ?accreditationName (STR(?referenceTitleStr) AS ?referenceTitle) (STR(?issuedByStr) AS ?issuedBy)\nWHERE\
-    \ {\n  # Retrieve curriculum information\n  ?curriculum rdf:type obc:Curriculum .\n  ?curriculum obc:curriculumName ?curriculumNameStr .\n\n  # Link to accreditation bodies (if applicable)\n  OPTIONAL {\n    ?curriculum obc:referTo ?accreditationOrg .\n    ?accreditationOrg rdf:type obc:AccreditationOrganization\
-    \ .\n    ?accreditationOrg obc:accreditationName ?accreditationName .\n    ?accreditationOrg obc:fieldOfApplication ?fieldOfApplication .\n  }\n\n  # Link to reference documents used in curriculum development\n  OPTIONAL {\n    ?curriculum obc:referTo ?referenceDoc .\n    ?referenceDoc rdf:type obc:ReferenceDocument\
-    \ .\n    ?referenceDoc obc:documentTitle ?referenceTitleStr .\n    ?referenceDoc obc:documentType ?referenceType .\n    ?referenceDoc obc:issuedBy ?issuedByStr .\n    ?referenceDoc obc:url ?url .\n  }\n}\nORDER BY ?curriculumName ?accreditationName ?referenceTitle\n"
+  sparql_verbatim: |
+    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX obc: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+    SELECT (STR(?curriculumNameStr) AS ?curriculumName) ?accreditationName (STR(?referenceTitleStr) AS ?referenceTitle) (STR(?issuedByStr) AS ?issuedBy)
+    WHERE {
+      # Retrieve curriculum information
+      ?curriculum rdf:type obc:Curriculum .
+      ?curriculum obc:curriculumName ?curriculumNameStr .
+
+      # Link to accreditation bodies (if applicable)
+      OPTIONAL {
+        ?curriculum obc:referTo ?accreditationOrg .
+        ?accreditationOrg rdf:type obc:AccreditationOrganization .
+        ?accreditationOrg obc:accreditationName ?accreditationName .
+        ?accreditationOrg obc:fieldOfApplication ?fieldOfApplication .
+      }
+
+      # Link to reference documents used in curriculum development
+      OPTIONAL {
+        ?curriculum obc:referTo ?referenceDoc .
+        ?referenceDoc rdf:type obc:ReferenceDocument .
+        ?referenceDoc obc:documentTitle ?referenceTitleStr .
+        ?referenceDoc obc:documentType ?referenceType .
+        ?referenceDoc obc:issuedBy ?issuedByStr .
+        ?referenceDoc obc:url ?url .
+      }
+    }
+    ORDER BY ?curriculumName ?accreditationName ?referenceTitle
   sparql_sha256: 82f0b1a22cd9a2ddbdbbdead8180926617f24892495a25d4b549055a6e15c713
   cypher: |
     MATCH (c:OBC__Curriculum)
@@ -334,9 +409,21 @@ competency_questions:
   canonical_question: Outline the mapping of the national quality framework within the PEO or PLO (including framework level, knowledge element, working skill element, authority and responsibility element).
   principle: CoF
   status: active
-  sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\n#SELECT (STR(?labelStr) AS ?PEO) (STR (?LabelStr) AS ?MapToNQF) (STR(?DescriptionStr) AS ?Description)\nSELECT (STR(?labelStr) AS ?PEO) (STR(?NQFElementStr)\
-    \ AS ?NQFElement) (STR(?NQFLevelStr) AS ?NQFLevel ) (STR(?DescriptionStr) AS ?Description)\nWHERE {\n  ?PE rdf:type OBC:ProgramEducationalObjective .\n  ?PE OBC:label ?labelStr .\n  ?PE OBC:mappedTo ?nqf .\n  ?nqf OBC:label ?LabelStr .\n  ?nqf OBC:nqfElement ?NQFElementStr .\n  ?nqf OBC:nqfLevel ?NQFLevelStr.\n\
-    \  ?nqf OBC:description ?DescriptionStr .\n}\n"
+  sparql_verbatim: |
+    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+    #SELECT (STR(?labelStr) AS ?PEO) (STR (?LabelStr) AS ?MapToNQF) (STR(?DescriptionStr) AS ?Description)
+    SELECT (STR(?labelStr) AS ?PEO) (STR(?NQFElementStr) AS ?NQFElement) (STR(?NQFLevelStr) AS ?NQFLevel ) (STR(?DescriptionStr) AS ?Description)
+    WHERE {
+      ?PE rdf:type OBC:ProgramEducationalObjective .
+      ?PE OBC:label ?labelStr .
+      ?PE OBC:mappedTo ?nqf .
+      ?nqf OBC:label ?LabelStr .
+      ?nqf OBC:nqfElement ?NQFElementStr .
+      ?nqf OBC:nqfLevel ?NQFLevelStr.
+      ?nqf OBC:description ?DescriptionStr .
+    }
   sparql_sha256: e2c0c25fd268af6a519c165f3c50bd0c87fd0d299de145bd5acbb6ef81e76d62
   cypher: |
     MATCH (peo:OBC__ProgramEducationalObjective)-[:OBC__mappedTo]->(nqf)
@@ -399,9 +486,24 @@ competency_questions:
   canonical_question: Describe the domain (cognitive, affective, psychomotor) associated with each PLO.
   principle: CoF
   status: active
-  sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT\
-    \ (STR(?label_PLO) AS ?PLO) (STR(?desc) AS ?Description) (STR(?label_Domain) AS ?Domain)\nWHERE {\n  ?plo rdf:type OBC:ProgramLearningOutcome . # Mengubah menjadi OBC:ProgramLearningOutcome\n\n  ?plo OBC:label ?label_PLO .\n  ?plo OBC:description ?desc .\n\n  ?plo OBC:hasDomain ?Domain_PLO .\n  ?Domain_PLO\
-    \ OBC:label ?label_Domain .\n}\nORDER BY ?plo\n"
+  sparql_verbatim: |
+    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX owl: <http://www.w3.org/2002/07/owl#>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+    PREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+    SELECT (STR(?label_PLO) AS ?PLO) (STR(?desc) AS ?Description) (STR(?label_Domain) AS ?Domain)
+    WHERE {
+      ?plo rdf:type OBC:ProgramLearningOutcome . # Mengubah menjadi OBC:ProgramLearningOutcome
+
+      ?plo OBC:label ?label_PLO .
+      ?plo OBC:description ?desc .
+
+      ?plo OBC:hasDomain ?Domain_PLO .
+      ?Domain_PLO OBC:label ?label_Domain .
+    }
+    ORDER BY ?plo
   sparql_sha256: 1522dc4c5b953ab9b121c56d71275da00012f524709db33181fe9a986b93faf8
   cypher: |
     MATCH (plo:OBC__ProgramLearningOutcome)-[:OBC__hasDomain]->(dom)
@@ -457,9 +559,32 @@ competency_questions:
   canonical_question: Describe the mapping between PEO and PLO.
   principle: CoF
   status: active
-  sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT\
-    \ (STR(?label_peo) AS ?PEO) (STR(?desc_peo) AS ?PEO_Description) (STR(?label_PLO) AS ?PLO) (STR(?desc_plo) AS ?PLO_Description)\n\nWHERE {\n\n  ?plo rdf:type OBC:ProgramLearningOutcome .\n  ?peo rdf:type OBC:ProgramEducationalObjective .\n\n  ?plo OBC:partOf ?peo .\n\n  ?plo OBC:label ?label_PLO .\n\
-    \  ?plo OBC:description ?desc_plo .\n\n  ?peo OBC:label ?label_peo .\n  ?peo OBC:description ?desc_peo .\n\n#  FILTER(?label_peo = \"PEO_B\" xsd:string)\n\n}\nORDER BY ?label_peo\n"
+  sparql_verbatim: |
+    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX owl: <http://www.w3.org/2002/07/owl#>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+    PREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+    SELECT (STR(?label_peo) AS ?PEO) (STR(?desc_peo) AS ?PEO_Description) (STR(?label_PLO) AS ?PLO) (STR(?desc_plo) AS ?PLO_Description)
+
+    WHERE {
+
+      ?plo rdf:type OBC:ProgramLearningOutcome .
+      ?peo rdf:type OBC:ProgramEducationalObjective .
+
+      ?plo OBC:partOf ?peo .
+
+      ?plo OBC:label ?label_PLO .
+      ?plo OBC:description ?desc_plo .
+
+      ?peo OBC:label ?label_peo .
+      ?peo OBC:description ?desc_peo .
+
+    #  FILTER(?label_peo = "PEO_B" xsd:string)
+
+    }
+    ORDER BY ?label_peo
   sparql_sha256: fba97cd34f3a985f810e26eb6479d72cd1079ce735ab1c699e9525be38da92d0
   cypher: |
     MATCH (plo:OBC__ProgramLearningOutcome)-[:OBC__partOf]->(peo:OBC__ProgramEducationalObjective)
@@ -520,9 +645,25 @@ competency_questions:
   canonical_question: Describe the mapping between PLOs and courses within the curriculum.
   principle: BD
   status: active
-  sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT\
-    \ (STR(?label_PLO) AS ?PLO) (STR(?desc_plo) AS ?PLO_Description) (STR(?c_name) AS ?Course_Name)\nWHERE {\n  ?plo rdf:type OBC:ProgramLearningOutcome . # Mengubah menjadi OBC:ProgramLearningOutcome\n  ?c rdf:type OBC:Course .\n\n  ?c OBC:hasPLO ?plo .\n  ?plo OBC:label ?label_PLO .\n  ?plo OBC:description\
-    \ ?desc_plo .\n  ?c OBC:courseName ?c_name .\n\n}\nORDER BY ?label_PLO\n"
+  sparql_verbatim: |
+    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX owl: <http://www.w3.org/2002/07/owl#>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+    PREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+    SELECT (STR(?label_PLO) AS ?PLO) (STR(?desc_plo) AS ?PLO_Description) (STR(?c_name) AS ?Course_Name)
+    WHERE {
+      ?plo rdf:type OBC:ProgramLearningOutcome . # Mengubah menjadi OBC:ProgramLearningOutcome
+      ?c rdf:type OBC:Course .
+
+      ?c OBC:hasPLO ?plo .
+      ?plo OBC:label ?label_PLO .
+      ?plo OBC:description ?desc_plo .
+      ?c OBC:courseName ?c_name .
+
+    }
+    ORDER BY ?label_PLO
   sparql_sha256: fdbc72ef8d4eaf77dbf8ddf3ad86c204df303b4e63b995c5e7f34ef9817fd584
   cypher: |
     MATCH (c:OBC__Course)-[:OBC__hasPLO]->(plo:OBC__ProgramLearningOutcome)
@@ -579,9 +720,26 @@ competency_questions:
   principle: CoF, BD
   status: active
   notes: 'QUERY QUIRK: Contains unconnected triple ?domain_clo OBC:label ?domain_clo_label causing row multiplication hidden by DISTINCT.'
-  sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT\
-    \ DISTINCT (STR(?curriculumNameStr) AS ?curriculumName) (STR(?label_clo) AS ?CLO) (STR(?desc_clo) AS ?CLO_Description)\nWHERE {\n  ?clo rdf:type OBC:CourseLearningOutcome .\n  ?plo rdf:type OBC:ProgramLearningOutcome .\n  ?clo OBC:partOf ?plo .\n  ?plo OBC:belongsToCurr ?Curriculum .\n  ?Curriculum\
-    \ OBC:curriculumName ?curriculumNameStr .\n  ?clo OBC:label ?label_clo .\n  ?clo OBC:description_eng ?desc_clo .\n  ?domain_clo OBC:label ?domain_clo_label .\n# FILTER(?label_peo = \"PEO_B\"^^xsd:string)\n}\nORDER BY ?label_clo\n"
+  sparql_verbatim: |
+    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX owl: <http://www.w3.org/2002/07/owl#>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+    PREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+    SELECT DISTINCT (STR(?curriculumNameStr) AS ?curriculumName) (STR(?label_clo) AS ?CLO) (STR(?desc_clo) AS ?CLO_Description)
+    WHERE {
+      ?clo rdf:type OBC:CourseLearningOutcome .
+      ?plo rdf:type OBC:ProgramLearningOutcome .
+      ?clo OBC:partOf ?plo .
+      ?plo OBC:belongsToCurr ?Curriculum .
+      ?Curriculum OBC:curriculumName ?curriculumNameStr .
+      ?clo OBC:label ?label_clo .
+      ?clo OBC:description_eng ?desc_clo .
+      ?domain_clo OBC:label ?domain_clo_label .
+    # FILTER(?label_peo = "PEO_B"^^xsd:string)
+    }
+    ORDER BY ?label_clo
   sparql_sha256: 0891bd7fadccbf8e29d2508e1aaf191905acefeb366b79229676db3307400df9
   cypher: |
     MATCH (clo:OBC__CourseLearningOutcome)-[:OBC__partOf]->(:OBC__ProgramLearningOutcome)-[:OBC__belongsToCurr]->(c:OBC__Curriculum)
@@ -638,10 +796,34 @@ competency_questions:
   principle: CoF
   status: active
   notes: 'QUERY QUIRK: ?Content rdf:type OBC:SubjectMatter outside OPTIONAL makes it inner join. FILTER(BOUND(?actionStr)) excludes CLOs without action.'
-  sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT\
-    \ DISTINCT (STR(?label_clo) AS ?CLO) (STR(?conditionStr) AS ?Condition)\n  (STR(?actionStr) AS ?Action) ?Content\n  (STR(?criteriaStr) AS ?Criteria)\nWHERE {\n  ?clo rdf:type OBC:CourseLearningOutcome .\n  ?plo rdf:type OBC:ProgramLearningOutcome .\n  ?clo OBC:partOf ?plo .\n  ?plo OBC:belongsToCurr\
-    \ ?Curriculum .\n  ?Curriculum OBC:curriculumName ?curriculumNameStr .\n  ?clo OBC:label ?label_clo .\n  OPTIONAL { ?clo OBC:hasContent ?Content .}\n  ?Content rdf:type OBC:SubjectMatter .\n\n  OPTIONAL { ?clo OBC:condition ?conditionStr . }\n  OPTIONAL { ?clo OBC:action ?actionStr . }\n# OPTIONAL\
-    \ { ?clo OBC:content ?contentStr . }\n  OPTIONAL { ?clo OBC:criteria ?criteriaStr . }\n  # Exclude results where 'action' is missing or empty\n  FILTER(BOUND(?actionStr))\n}\nORDER BY ?label_clo\n"
+  sparql_verbatim: |
+    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX owl: <http://www.w3.org/2002/07/owl#>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+    PREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+    SELECT DISTINCT (STR(?label_clo) AS ?CLO) (STR(?conditionStr) AS ?Condition)
+      (STR(?actionStr) AS ?Action) ?Content
+      (STR(?criteriaStr) AS ?Criteria)
+    WHERE {
+      ?clo rdf:type OBC:CourseLearningOutcome .
+      ?plo rdf:type OBC:ProgramLearningOutcome .
+      ?clo OBC:partOf ?plo .
+      ?plo OBC:belongsToCurr ?Curriculum .
+      ?Curriculum OBC:curriculumName ?curriculumNameStr .
+      ?clo OBC:label ?label_clo .
+      OPTIONAL { ?clo OBC:hasContent ?Content .}
+      ?Content rdf:type OBC:SubjectMatter .
+
+      OPTIONAL { ?clo OBC:condition ?conditionStr . }
+      OPTIONAL { ?clo OBC:action ?actionStr . }
+    # OPTIONAL { ?clo OBC:content ?contentStr . }
+      OPTIONAL { ?clo OBC:criteria ?criteriaStr . }
+      # Exclude results where 'action' is missing or empty
+      FILTER(BOUND(?actionStr))
+    }
+    ORDER BY ?label_clo
   sparql_sha256: 85d1264e1affa53f29255b859d381313984b53779b2bd45c4c8767c9dd905079
   cypher: |
     MATCH (clo:OBC__CourseLearningOutcome)-[:OBC__partOf]->(:OBC__ProgramLearningOutcome)-[:OBC__belongsToCurr]->(c:OBC__Curriculum)
@@ -708,9 +890,30 @@ competency_questions:
   canonical_question: Specify the domain (cognitive, affective, psychomotor) associated with each CLO.
   principle: CoF
   status: active
-  sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT\
-    \ (STR(?label_clo) AS ?CLO) (STR(?desc_clo) AS ?CLO_Description) (STR(?domain_clo_label) AS ?CLO_Domain)\n\nWHERE {\n\n  ?clo rdf:type OBC:CourseLearningOutcome .\n  ?clo OBC:hasDomain ?domain_clo .\n\n  ?clo OBC:label ?label_clo .\n  ?clo OBC:description ?desc_clo .\n\n  ?domain_clo OBC:label ?domain_clo_label\
-    \ .\n\n# FILTER(?label_peo = \"PEO_B\"^^xsd:string)\n\n}\n\nORDER BY ?label_clo\n"
+  sparql_verbatim: |
+    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX owl: <http://www.w3.org/2002/07/owl#>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+    PREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+    SELECT (STR(?label_clo) AS ?CLO) (STR(?desc_clo) AS ?CLO_Description) (STR(?domain_clo_label) AS ?CLO_Domain)
+
+    WHERE {
+
+      ?clo rdf:type OBC:CourseLearningOutcome .
+      ?clo OBC:hasDomain ?domain_clo .
+
+      ?clo OBC:label ?label_clo .
+      ?clo OBC:description ?desc_clo .
+
+      ?domain_clo OBC:label ?domain_clo_label .
+
+    # FILTER(?label_peo = "PEO_B"^^xsd:string)
+
+    }
+
+    ORDER BY ?label_clo
   sparql_sha256: 996a40dc041cbf21649f6ad383305f85670334d96652be7064714f330c8723f0
   cypher: |
     MATCH (clo:OBC__CourseLearningOutcome)-[:OBC__hasDomain]->(dom)
@@ -767,9 +970,26 @@ competency_questions:
   principle: CoF
   status: active
   notes: 'QUERY QUIRK: OBC:hasKnowledgeCategory attached to ?content (SubjectMatter), not directly to ?clo.'
-  sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT\
-    \ (STR(?label_clo) AS ?CLO) ?content ?knowledgeCategory\nWHERE {\n  # Mengambil CLO dan labelnya\n  ?clo rdf:type OBC:CourseLearningOutcome .\n\n  ?clo OBC:label ?label_clo .\n  ?clo OBC:hasContent ?content .\n\n  # Mengambil kategori pengetahuan dari CLO\n  ?content OBC:hasKnowledgeCategory ?knowledgeCategory\
-    \ .\n#  ?knowledgeCategory rdfs:label ?knowledgeCategoryLabel .\n}\nORDER BY ?label_clo\n"
+  sparql_verbatim: |
+    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX owl: <http://www.w3.org/2002/07/owl#>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+    PREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+    SELECT (STR(?label_clo) AS ?CLO) ?content ?knowledgeCategory
+    WHERE {
+      # Mengambil CLO dan labelnya
+      ?clo rdf:type OBC:CourseLearningOutcome .
+
+      ?clo OBC:label ?label_clo .
+      ?clo OBC:hasContent ?content .
+
+      # Mengambil kategori pengetahuan dari CLO
+      ?content OBC:hasKnowledgeCategory ?knowledgeCategory .
+    #  ?knowledgeCategory rdfs:label ?knowledgeCategoryLabel .
+    }
+    ORDER BY ?label_clo
   sparql_sha256: c9b3436ef98752bd4fc5f1e415e9a04339064f732e36282e4404cdc19c630d66
   cypher: |
     MATCH (clo:OBC__CourseLearningOutcome)-[:OBC__hasContent]->(content)-[:OBC__hasKnowledgeCategory]->(kc)
@@ -825,10 +1045,39 @@ competency_questions:
   principle: BD
   status: active
   notes: 'QUERY QUIRK: Uses OBC:description_eng for CLO, OBC:description for PLO.'
-  sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT\
-    \ (STR(?label_plo) AS ?PLO) (STR(?desc_plo) AS ?PLO_Description) (STR(?domain_plo_label) AS ?PLO_Domain) (STR(?label_clo) AS ?CLO) (STR(?desc_clo) AS ?CLO_Description) (STR(?domain_clo_label) AS ?CLO_Domain)\n\nWHERE {\n\n  ?plo rdf:type OBC:ProgramLearningOutcome . # Mengubah menjadi OBC:ProgramLearningOutcome\n\
-    \  ?clo rdf:type OBC:CourseLearningOutcome .\n\n  ?clo OBC:partOf ?plo .\n  ?plo OBC:hasDomain ?domain_plo .\n  ?clo OBC:hasDomain ?domain_clo .\n\n  ?plo OBC:label ?label_plo .\n  ?plo OBC:description ?desc_plo .\n\n  ?domain_plo OBC:label ?domain_plo_label .\n\n  ?clo OBC:label ?label_clo .\n  ?clo\
-    \ OBC:description_eng ?desc_clo .\n\n  ?domain_clo OBC:label ?domain_clo_label .\n\n# FILTER(?label_peo = \"PEO_B\"^^xsd:string)\n\n}\n\nORDER BY ?label_plo\n"
+  sparql_verbatim: |
+    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX owl: <http://www.w3.org/2002/07/owl#>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+    PREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+    SELECT (STR(?label_plo) AS ?PLO) (STR(?desc_plo) AS ?PLO_Description) (STR(?domain_plo_label) AS ?PLO_Domain) (STR(?label_clo) AS ?CLO) (STR(?desc_clo) AS ?CLO_Description) (STR(?domain_clo_label) AS ?CLO_Domain)
+
+    WHERE {
+
+      ?plo rdf:type OBC:ProgramLearningOutcome . # Mengubah menjadi OBC:ProgramLearningOutcome
+      ?clo rdf:type OBC:CourseLearningOutcome .
+
+      ?clo OBC:partOf ?plo .
+      ?plo OBC:hasDomain ?domain_plo .
+      ?clo OBC:hasDomain ?domain_clo .
+
+      ?plo OBC:label ?label_plo .
+      ?plo OBC:description ?desc_plo .
+
+      ?domain_plo OBC:label ?domain_plo_label .
+
+      ?clo OBC:label ?label_clo .
+      ?clo OBC:description_eng ?desc_clo .
+
+      ?domain_clo OBC:label ?domain_clo_label .
+
+    # FILTER(?label_peo = "PEO_B"^^xsd:string)
+
+    }
+
+    ORDER BY ?label_plo
   sparql_sha256: 006bf736de625c01aa930d1ad5c0cb1d5f9ee4d89780d5266643960ef9183412
   cypher: |
     MATCH (plo:OBC__ProgramLearningOutcome)-[:OBC__hasDomain]->(domPlo)
@@ -905,11 +1154,47 @@ competency_questions:
   status: active
   reason: Classes (PLOMapping, LearningActivity, Assessment, PerformanceIndicator, MediaOrTechnology) and properties (definesFor, isAcheivedVia, hasContent, hasCourse, requiresMediaOf, assessedThrough, measuredBy, activityName, mediaName, assessmentMethod) not present in current OBC ontology. Query returns
     0 results.
-  sparql_verbatim: "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>\n\nSELECT\
-    \ DISTINCT (STR (?plo_label) as ?PLO) (STR (?sub_plo_label) as ?Sub_PLO) (STR (?la_label) as ?Learning_Activity) (STR (?sm_desc) as ?Subject_Matter) (STR (?course_name) as ?Course) (STR (?media_name) as ?Media_Or_Technology) (STR (?asm_method) as ?Assessment_Method) (STR (?pi_desc) as ?Performance_Indicator)\n\
-    \nWHERE {\n  ?plom rdf:type OBC:PLOMapping .\n  ?la rdf:type OBC:LearningActivity .\n  ?asm rdf:type OBC:Assessment .\n  ?pi rdf:type OBC:PerformanceIndicator .\n  ?mt rdf:type OBC:MediaOrTechnology .\n  ?sm rdf:type OBC::SubjectMatter .\n\n  ?plom OBC:definesFor ?sub_plo .\n  ?sub_plo OBC:label ?sub_plo_label\
-    \ .\n  ?sub_plo OBC:partOf ?plo .\n  ?plo OBC:label ?plo_label .\n\n  ?plom OBC:isAcheivedVia ?la .\n  ?la OBC:activityName ?la_label .\n\n  ?plom OBC:hasContent ?sm .\n  ?sm OBC:description ?sm_desc .\n\n  ?plom OBC:hasCourse ?course .\n  ?course OBC:courseName ?course_name .\n\n  ?plom OBC:requiresMediaOf\
-    \ ?mt .\n  ?mt OBC:mediaName ?media_name.\n\n  ?plom OBC:assessedThrough ?asm .\n  ?asm OBC:assessmentMethod ?asm_method.\n\n  ?plom OBC:measuredBy ?pi .\n  ?pi OBC:description ?pi_desc.\n\n}\n"
+  sparql_verbatim: |
+    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX owl: <http://www.w3.org/2002/07/owl#>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+    PREFIX OBC: <http://www.semanticweb.org/ami/ontologies/2024/0/OBC#>
+
+    SELECT DISTINCT (STR (?plo_label) as ?PLO) (STR (?sub_plo_label) as ?Sub_PLO) (STR (?la_label) as ?Learning_Activity) (STR (?sm_desc) as ?Subject_Matter) (STR (?course_name) as ?Course) (STR (?media_name) as ?Media_Or_Technology) (STR (?asm_method) as ?Assessment_Method) (STR (?pi_desc) as ?Performance_Indicator)
+
+    WHERE {
+      ?plom rdf:type OBC:PLOMapping .
+      ?la rdf:type OBC:LearningActivity .
+      ?asm rdf:type OBC:Assessment .
+      ?pi rdf:type OBC:PerformanceIndicator .
+      ?mt rdf:type OBC:MediaOrTechnology .
+      ?sm rdf:type OBC::SubjectMatter .
+
+      ?plom OBC:definesFor ?sub_plo .
+      ?sub_plo OBC:label ?sub_plo_label .
+      ?sub_plo OBC:partOf ?plo .
+      ?plo OBC:label ?plo_label .
+
+      ?plom OBC:isAcheivedVia ?la .
+      ?la OBC:activityName ?la_label .
+
+      ?plom OBC:hasContent ?sm .
+      ?sm OBC:description ?sm_desc .
+
+      ?plom OBC:hasCourse ?course .
+      ?course OBC:courseName ?course_name .
+
+      ?plom OBC:requiresMediaOf ?mt .
+      ?mt OBC:mediaName ?media_name.
+
+      ?plom OBC:assessedThrough ?asm .
+      ?asm OBC:assessmentMethod ?asm_method.
+
+      ?plom OBC:measuredBy ?pi .
+      ?pi OBC:description ?pi_desc.
+
+    }
   sparql_sha256: ec59844d9b87135af9a62eb9b78b366133d842f297bfd7c7a04522034a181a0c
   cypher: |
     MATCH (plom:OBC__PLOMapping)-[:OBC__definesFor]->(sub_plo)-[:OBC__partOf]->(plo)
