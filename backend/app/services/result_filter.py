@@ -13,7 +13,7 @@ def filterable_columns(cq: CompetencyQuestion) -> dict[str, str]:
     """Map declared filterable column name -> filter_entity_type."""
     return {
         col.name: (col.filter_entity_type or "")
-        for col in cq.result_columns
+        for col in cq.get_active_result_columns()
         if col.filterable
     }
 

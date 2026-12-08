@@ -129,10 +129,15 @@ class RuleBasedClassifier(IntentClassifier):
             for col in cq.get_filterable_columns()
         )
 
-    def rank(self, text: str, entities: list[ExtractedEntity]) -> list[tuple[str, float]]:
+    def rank(
+        self,
+        text: str,
+        entities: list[ExtractedEntity],
+        _facets: dict[str, set[str]] | None = None,
+    ) -> list[tuple[str, float]]:
         """Return all active CQ scores sorted descending (for evaluation)."""
         text_lower = text.lower()
-        facets = self._match_facets(text_lower)
+        facets = _facets if _facets is not None else self._match_facets(text_lower)
 
         para_w = float(self.config.get("paraphrase_weight", 1.0))
         facet_unit = float(self.config.get("facet_unit", 0.15))
@@ -178,7 +183,7 @@ class RuleBasedClassifier(IntentClassifier):
 
         facets = self._match_facets(text_lower)
 
-        ranked = self.rank(text, entities)
+        ranked = self.rank(text, entities, _facets=facets)
         if not ranked:
             return ClassificationResult(None, 0.0, [], entities, [])
 

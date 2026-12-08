@@ -304,25 +304,6 @@ facet_keywords_en:
     facet: "plo_clo_alignment"
     cq_ids: ["CQ_14"]
 
-# Entity type patterns (regex for label extraction)
-entity_patterns:
-  plo_label:
-    pattern: "(?i)\\b(plo[_-]?\\d+[_-]?\\d*|plo[_-]?[a-z]\\d*)\\b"
-    canonical: "PLO"
-    examples: ["PLO_1_1", "PLO_2_1", "PLO_B1", "plo-1-1"]
-  peo_label:
-    pattern: "(?i)\\b(peo[_-]?\\d+|peo[_-]?[a-z])\\b"
-    canonical: "PEO"
-    examples: ["PEO_1", "PEO_B", "peo-1"]
-  clo_label:
-    pattern: "(?i)\\b(clo[_-]?\\d+)\\b"
-    canonical: "CLO"
-    examples: ["CLO_1", "CLO_10", "clo-1"]
-  subplo_label:
-    pattern: "(?i)\\b(subplo[_-]?\\d+[_-]?\\d*|sub_plo[_-]?\\d+)\\b"
-    canonical: "SubPLO"
-    examples: ["SubPLO_1_1_1"]
-
 # Gazetteer: entity names fetched from Fuseki and cached
 # These will be populated at runtime from SPARQL queries:
 # - StudyProgram names (programName)

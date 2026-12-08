@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 import logging
@@ -8,7 +9,16 @@ from .fuseki import FusekiError, execute_select, execute_sparql, sparql_iri
 from .config import CORS_ALLOW_ORIGINS
 from .schemas import SparqlQueryRequest, AskRequest, AskResponse
 
-app = FastAPI(title="LOD Explorer SPARQL API", version="1.0.0")
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    try:
+        await _extractor.gazetteer.load_from_fuseki()
+    except Exception as exc:
+        logger.info("Gazetteer preload skipped: %s", exc)
+    yield
+
+
+app = FastAPI(title="LOD Explorer SPARQL API", version="1.0.0", lifespan=_lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -153,7 +163,7 @@ async def get_cq(cq_id: str):
         "status": cq.status,
         "sparql": cq.get_active_sparql(),
         "cypher": cq.get_active_cypher(),
-        "result_columns": [c.model_dump() for c in cq.result_columns],
+        "result_columns": [c.model_dump() for c in cq.get_active_result_columns()],
     }
 
 
@@ -168,23 +178,50 @@ async def _try_execute(cq, want_cypher: bool, statement: str):
     try:
         if want_cypher:
             rows = execute_cypher(statement)
-            columns = list(rows[0].keys()) if rows else [c.name for c in cq.result_columns]
+            columns = list(rows[0].keys()) if rows else [c.name for c in cq.get_active_result_columns()]
         else:
             payload = await execute_sparql(statement)
             rows, columns = _sparql_rows(payload)
         return rows, columns, True, ""
     except (CypherError, FusekiError) as exc:
         logger.info("CQ execution skipped (%s): %s", "cypher" if want_cypher else "sparql", exc)
-        return [], [c.name for c in cq.result_columns], False, str(exc)
+        return [], [c.name for c in cq.get_active_result_columns()], False, str(exc)
     except Exception as exc:  # never let an optional executor break the response
         logger.warning("Unexpected CQ execution error: %s", exc)
-        return [], [c.name for c in cq.result_columns], False, str(exc)
+        return [], [c.name for c in cq.get_active_result_columns()], False, str(exc)
+
+
+_ENTITY_FILTER_TYPE = {
+    "plo_label": "ProgramLearningOutcome",
+    "peo_label": "ProgramEducationalObjective",
+    "clo_label": "CourseLearningOutcome",
+    "subplo_label": "SubProgramLearningOutcome",
+}
+
+
+def _entities_to_filters(cq, entities) -> dict[str, str]:
+    """Map extracted label entities to matching filterable CQ columns."""
+    if not entities:
+        return {}
+    by_type = {
+        col.filter_entity_type: col.name
+        for col in cq.get_active_result_columns()
+        if col.filterable and col.filter_entity_type
+    }
+    auto: dict[str, str] = {}
+    for ent in entities:
+        wanted = _ENTITY_FILTER_TYPE.get(ent.entity_type)
+        col_name = by_type.get(wanted) if wanted else None
+        if col_name and col_name not in auto:
+            auto[col_name] = ent.canonical
+    return auto
 
 
 @app.post("/api/ask")
 async def ask(request: AskRequest):
     # An explicit cq_id (from a suggestion chip / CQ picker) bypasses classification.
     selected = (request.cq_id or "").strip().upper() or None
+    entities = []
     if selected:
         cq = _catalog.get_cq(selected)
         if cq is None or not cq.is_active():
@@ -232,7 +269,8 @@ async def ask(request: AskRequest):
     filtered = rows
     extras = []
     if executed:
-        filtered, applied, ignored = apply_filters(cq, rows, request.filters)
+        merged_filters = {**_entities_to_filters(cq, entities), **request.filters}
+        filtered, applied, ignored = apply_filters(cq, rows, merged_filters)
         if applied:
             extras.append(f"filter: {applied}")
         if ignored:
