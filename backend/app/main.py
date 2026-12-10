@@ -15,7 +15,10 @@ async def _lifespan(_app: FastAPI):
         await _extractor.gazetteer.load_from_fuseki()
     except Exception as exc:
         logger.info("Gazetteer preload skipped: %s", exc)
-    yield
+    try:
+        yield
+    finally:
+        close_driver()
 
 
 app = FastAPI(title="LOD Explorer SPARQL API", version="1.0.0", lifespan=_lifespan)
@@ -122,7 +125,7 @@ async def get_term_info(uri: str):
 from .services.catalog_loader import load_catalog
 from .services.entity_extractor import get_entity_extractor
 from .services.intent_classifier import get_classifier
-from .services.cypher_executor import CypherError, execute_cypher
+from .services.cypher_executor import CypherError, close_driver, execute_cypher
 from .services.result_filter import apply_filters
 
 _catalog = load_catalog()
