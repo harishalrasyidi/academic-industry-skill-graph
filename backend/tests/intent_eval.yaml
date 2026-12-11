@@ -172,10 +172,22 @@ cases:
   - { text: "keselarasan PLO dan CLO", expected: CQ_14, lang: id }
   - { text: "mapping PLO ke CLO alignment", expected: CQ_14, lang: mixed }
 
+  # ---------------- CQ_15: PLO activity, media, indicator, assessment ----------------
   
   - { text: "aktivitas pembelajaran dan media apa untuk tiap PLO", expected: CQ_15, lang: id }
   - { text: "assessment type dan performance indicator per PLO", expected: CQ_15, lang: mixed }
   - { text: "media or technology used in teaching learning activity", expected: CQ_15, lang: en }
+  - { text: "aktivitas pembelajaran dan media untuk tiap PLO", expected: CQ_15, lang: id }
+  - { text: "metode asesmen dan indikator kinerja PLO apa", expected: CQ_15, lang: id }
+  - { text: "tampilkan media teknologi dan aktivitas belajar PLO", expected: CQ_15, lang: id }
+  - { text: "indikator kinerja tiap PLO beserta assessment", expected: CQ_15, lang: mixed }
+  - { text: "what learning activity and media are used for each PLO", expected: CQ_15, lang: en }
+  - { text: "show performance indicator and assessment type per PLO", expected: CQ_15, lang: en }
+  - { text: "list teaching learning activity, media or technology for PLO", expected: CQ_15, lang: en }
+  - { text: "mapping PLO ke learning activity dan assessment", expected: CQ_15, lang: mixed }
+  - { text: "media or technology dan performance indicator PLO", expected: CQ_15, lang: mixed }
+  - { text: "daftar aktivitas pembelajaran, media, dan asesmen PLO", expected: CQ_15, lang: id }
+
 
 # Queries that must NOT be forced into an active CQ.
 out_of_scope:

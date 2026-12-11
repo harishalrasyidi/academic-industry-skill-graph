@@ -303,6 +303,21 @@ facet_keywords_en:
   - phrase: "plo clo alignment"
     facet: "plo_clo_alignment"
     cq_ids: ["CQ_14"]
+  - phrase: "learning activity"
+    facet: "learning_activity"
+    cq_ids: ["CQ_15"]
+  - phrase: "teaching learning"
+    facet: "learning_activity"
+    cq_ids: ["CQ_15"]
+  - phrase: "media or technology"
+    facet: "media_technology"
+    cq_ids: ["CQ_15"]
+  - phrase: "performance indicator"
+    facet: "performance_indicator"
+    cq_ids: ["CQ_15"]
+  - phrase: "assessment type"
+    facet: "assessment"
+    cq_ids: ["CQ_15"]
 
 # Gazetteer: entity names fetched from Fuseki and cached
 # These will be populated at runtime from SPARQL queries:
