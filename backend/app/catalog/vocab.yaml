@@ -323,6 +323,14 @@ gazetteer_sparql_queries:
 # No intents are currently blocked: CQ_15 is active with an ontology fixture.
 inactive_intents: {}
 
+# Tokens clearly outside the OBC ontology scope (rejected before scoring)
+out_of_scope_tokens:
+  - dosen
+  - pengampu
+  - mahasiswa
+  - jadwal
+  - ruangan
+
 # Classifier config
 classifier_config:
   # Minimum top score to accept a single CQ (paraphrase similarity dominates, 0..1)

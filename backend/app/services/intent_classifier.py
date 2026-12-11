@@ -69,6 +69,7 @@ class RuleBasedClassifier(IntentClassifier):
         self.vocab = self._load_vocab(vocab_path)
         self.config = self.vocab.get("classifier_config", {})
         self.inactive_intents = self.vocab.get("inactive_intents", {})
+        self.oos_tokens = [t.lower() for t in self.vocab.get("out_of_scope_tokens", [])]
         self.entity_extractor = get_entity_extractor()
         self._facet_phrases = self._build_facet_phrases()
 
@@ -176,10 +177,13 @@ class RuleBasedClassifier(IntentClassifier):
     def classify(self, text: str, entities: list[ExtractedEntity]) -> ClassificationResult:
         text_lower = text.lower()
 
-        # Reject queries targeting an intent whose ontology is not ready yet.
+        # Reject queries targeting an intent whose ontology is not ready yet
+        # or containing explicit out-of-scope domain tokens.
         for cq_id, spec in self.inactive_intents.items():
             if any(tok.lower() in text_lower for tok in spec.get("tokens", [])):
                 return ClassificationResult(None, 0.0, [], entities, [])
+        if any(tok in text_lower for tok in self.oos_tokens):
+            return ClassificationResult(None, 0.0, [], entities, [])
 
         facets = self._match_facets(text_lower)
 
